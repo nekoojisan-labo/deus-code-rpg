@@ -3,7 +3,7 @@
 class StoryEventSystem {
     constructor() {
         this.events = new Map();
-        this.eventQueue = [];
+        this.mapTimers = new Set();
         this.isEventPlaying = false;
         this.currentEvent = null;
 
@@ -144,20 +144,26 @@ class StoryEventSystem {
     // VN選択肢を統一部品UIPanelで開く（#gameMessageChoices に bare リスト描画）
     openChoicePanel(choices) {
         if (!window.UIPanel || !this.eventChoices) return;
+        const owner = this.currentEvent;
         this.eventChoices.classList.add('active');
         UIPanel.open({
             host: this.eventChoices,
             bare: true, selectable: true, columns: 1,
             items: choices.map(c => ({ label: c.text, value: c })),
             onSelect: (c) => {
+                if (this.currentEvent !== owner) return;
                 UIPanel.close();
                 if (c && c.action) { try { c.action(this.currentEvent.context); } catch (e) {} }
                 // 同一キー入力で次シーンを二重進行しないよう、進行は次tickへ
-                setTimeout(() => this.nextScene(), 0);
+                this.scheduleOnMap(() => {
+                    if (this.currentEvent === owner) this.nextScene();
+                }, 0);
             }
         });
     }
-    closeChoicePanel() { if (window.UIPanel && UIPanel.isOpen()) UIPanel.close(); }
+    closeChoicePanel() {
+        if (this.eventChoices?.classList.contains('active') && window.UIPanel?.isOpen()) UIPanel.close();
+    }
 
     startTypewriter(text) {
         if (this.typeTimer) {
@@ -265,7 +271,7 @@ class StoryEventSystem {
                 // 前口上を見た印（再挑戦時は前口上を飛ばして直接単騎戦＝softlock防止。recruit_riku の rikuTrialSeen と同型）
                 if (storyFlags) storyFlags.akariOmegaSeen = true;
                 // 前口上の直後に単騎Ω戦へ。戦闘中、押し負ける/2ターン目開始でアカリが乱入加入する。
-                if (typeof window.startOmegaSoloBattle === 'function') setTimeout(() => window.startOmegaSoloBattle(), 400);
+                if (typeof window.startOmegaSoloBattle === 'function') this.scheduleOnMap(() => window.startOmegaSoloBattle(), 400);
             }
         });
 
@@ -310,6 +316,7 @@ class StoryEventSystem {
 
         // イベント4: 神社への道
         this.registerEvent('shrine_path_opens', {
+            afterVictory: true,
             trigger: 'boss_defeat',
             oneTime: true,
             bossId: 'corrupted_drone_boss',
@@ -377,11 +384,12 @@ class StoryEventSystem {
             ],
             onComplete: (storyFlags) => {
                 storyFlags.shrineGuardianSeen = true;
-                if (window.startShrineGuardianBattle) setTimeout(() => window.startShrineGuardianBattle(), 400);
+                if (window.startShrineGuardianBattle) this.scheduleOnMap(() => window.startShrineGuardianBattle(), 400);
             }
         });
 
         this.registerEvent('shrine_guardian_defeated', {
+            afterVictory: true,
             trigger: 'manual',
             oneTime: true,
             scenes: [
@@ -394,7 +402,7 @@ class StoryEventSystem {
             onComplete: (storyFlags, player, partySystem, magicSystem, mapSystem) => {
                 storyFlags.shrineGuardianDefeated = true;
                 if (!storyFlags.metPriest && this.events.has('priest_oracle')) {
-                    setTimeout(() => this.triggerEvent('priest_oracle', { storyFlags, player, partySystem, mapSystem, magicSystem }), 400);
+                    this.scheduleOnMap(() => this.triggerEvent('priest_oracle', { storyFlags, player, partySystem, mapSystem, magicSystem }), 400);
                 }
             }
         });
@@ -439,12 +447,13 @@ class StoryEventSystem {
             ],
             onComplete: (storyFlags) => {
                 storyFlags.rikuTrialSeen = true;
-                if (window.startFallenGodTrial) setTimeout(() => window.startFallenGodTrial(), 400);
+                if (window.startFallenGodTrial) this.scheduleOnMap(() => window.startFallenGodTrial(), 400);
             }
         });
 
         // リク加入②: 試練に勝利（onRikuTrialWin から発火）
         this.registerEvent('recruit_riku_join', {
+            afterVictory: true,
             trigger: 'manual',
             oneTime: true,
             scenes: [
@@ -495,12 +504,13 @@ class StoryEventSystem {
             ],
             onComplete: (storyFlags) => {
                 storyFlags.yamiTrialSeen = true;
-                if (window.startYamiTrial) setTimeout(() => window.startYamiTrial(), 400);
+                if (window.startYamiTrial) this.scheduleOnMap(() => window.startYamiTrial(), 400);
             }
         });
 
         // ヤミ加入②: 処刑機撃破（onYamiTrialWin から発火）→ 闇市でその場で正式加入
         this.registerEvent('recruit_yami_join', {
+            afterVictory: true,
             trigger: 'manual',
             oneTime: true,
             scenes: [
@@ -534,12 +544,13 @@ class StoryEventSystem {
             onComplete: (storyFlags) => {
                 storyFlags.archonIntroPlayed = true;
                 // ★前口上→自動で戦闘へ連鎖(リク/leviathan/true_deusと同型)。二度接触の不親切を解消。
-                if (window.startArchonBattle) setTimeout(() => window.startArchonBattle(), 400);
+                if (window.startArchonBattle) this.scheduleOnMap(() => window.startArchonBattle(), 400);
             }
         });
 
         // アルコン・デウス撃破後（都庁前庭）
         this.registerEvent('archon_defeated', {
+            afterVictory: true,
             trigger: 'manual',
             oneTime: true,
             scenes: [
@@ -559,6 +570,7 @@ class StoryEventSystem {
 
         // アーク・プライム撃破エンディング（都庁最上階のボス撃破時に発火）
         this.registerEvent('arc_defeated_ending', {
+            afterVictory: true,
             trigger: 'manual',
             oneTime: true,
             scenes: [
@@ -581,6 +593,7 @@ class StoryEventSystem {
 
         // リヴァイアサン・コア撃破（深層トンネル中層）
         this.registerEvent('leviathan_defeated', {
+            afterVictory: true,
             trigger: 'manual',
             oneTime: true,
             scenes: [
@@ -598,6 +611,7 @@ class StoryEventSystem {
 
         // 真・デウス撃破（真のエンディング）
         this.registerEvent('true_deus_ending', {
+            afterVictory: true,
             trigger: 'manual',
             oneTime: true,
             scenes: [
@@ -655,7 +669,7 @@ class StoryEventSystem {
             ],
             onComplete: (storyFlags) => {
                 storyFlags.leviathanIntroSeen = true;
-                if (window.startLeviathanBattle) setTimeout(() => window.startLeviathanBattle(), 400);
+                if (window.startLeviathanBattle) this.scheduleOnMap(() => window.startLeviathanBattle(), 400);
             }
         });
 
@@ -675,18 +689,62 @@ class StoryEventSystem {
             ],
             onComplete: (storyFlags) => {
                 storyFlags.trueDeusIntroSeen = true;
-                if (window.startTrueDeusBattle) setTimeout(() => window.startTrueDeusBattle(), 400);
+                if (window.startTrueDeusBattle) this.scheduleOnMap(() => window.startTrueDeusBattle(), 400);
             }
         });
     }
 
-    // イベントをトリガー
+    // 入場演出、選択後の進行、会話後の戦闘予約はその訪問中だけ有効。
+    scheduleOnMap(callback, delay, mapSystem = window.mapSystem) {
+        const source = mapSystem?.currentMap;
+        const timer = setTimeout(() => {
+            if (!this.mapTimers.delete(timer)) return;
+            if (mapSystem?.transitioning || mapSystem?.currentMap !== source) return;
+            callback();
+        }, delay);
+        this.mapTimers.add(timer);
+    }
+
+    leaveMap() {
+        for (const timer of this.mapTimers) clearTimeout(timer);
+        this.mapTimers.clear();
+        if (this.currentEvent) {
+            // 駆け寄り済みの印だけ戻す。完了処理・加入・フラグ設定は行わない。
+            if (this.currentEvent.approachNpc) this.currentEvent.approachNpc._approachDone = false;
+            this.clearEvent();
+        }
+        if (window.isMessageShown || window.GameMessagePanel?.isDescriptionMode()) {
+            window.clearMessage?.();
+        }
+    }
+
+    // 撃破済みのボスは消えるため、未読の勝利会話だけを元のマップで再開可能にする。
+    // セーブにはIDと場所だけを残し、報酬や勝利コールバックは再実行しない。
+    triggerVictoryEvent(eventId, context) {
+        const flags = context.storyFlags;
+        if (flags[`${eventId}_completed`]) return false;
+        const pending = flags.pendingVictoryDialogue ||= {};
+        pending[eventId] = context.mapSystem.currentMap;
+        return this.triggerEvent(eventId, context);
+    }
+
+    retryVictoryEvent(mapId, context) {
+        const pending = context.storyFlags?.pendingVictoryDialogue;
+        for (const [id, source] of Object.entries(pending || {})) {
+            if (source === mapId && this.events.get(id)?.afterVictory && this.triggerEvent(id, context)) return true;
+        }
+        return false;
+    }
+
     triggerEvent(eventId, context = {}) {
         const event = this.events.get(eventId);
         if (!event) {
             console.warn(`Event not found: ${eventId}`);
             return false;
         }
+
+        const map = context.mapSystem || window.mapSystem;
+        if (map?.transitioning || (event.location && map && event.location !== map.currentMap)) return false;
 
         // 再入ガード: 別イベント再生中は新規イベントで currentEvent を上書きしない。
         // setTimeout 競合で複数イベントが重なると会話が混線・多重発火するのを防ぐ
@@ -904,7 +962,6 @@ class StoryEventSystem {
     // イベント終了
     endEvent() {
         if (!this.currentEvent) return;
-        this.closeChoicePanel(); // 選択肢パネルが残っていれば閉じる（安全）
 
         const { id, data, context } = this.currentEvent;
 
@@ -924,6 +981,11 @@ class StoryEventSystem {
             const storyFlags = context.storyFlags || window.storyFlags;
             if (storyFlags) {
                 storyFlags[`${id}_completed`] = true;
+                const pending = storyFlags.pendingVictoryDialogue;
+                if (pending?.[id]) {
+                    delete pending[id];
+                    if (!Object.keys(pending).length) delete storyFlags.pendingVictoryDialogue;
+                }
             }
         }
 
@@ -932,6 +994,13 @@ class StoryEventSystem {
             try { window.refreshObjective(); } catch (e) { /* noop */ }
         }
 
+        this.clearEvent();
+        console.log(`✅ Event completed: ${id}`);
+    }
+
+    // 正常終了と中断で共通の表示・入力の後始末。
+    clearEvent() {
+        this.closeChoicePanel();
         // VNポートレートを片付け
         this.hidePortraits();
 
@@ -967,8 +1036,8 @@ class StoryEventSystem {
 
         this.isEventPlaying = false;
         this.currentEvent = null;
-
-        console.log(`✅ Event completed: ${id}`);
+        this.typeFullText = '';
+        this.typeIndex = 0;
     }
 
     // ゲーム開始時の自動イベントをチェック
@@ -978,9 +1047,8 @@ class StoryEventSystem {
                 // まだ再生されていないイベントのみ
                 const storyFlags = context.storyFlags || window.storyFlags || {};
                 if (!storyFlags[`${eventId}_completed`]) {
-                    setTimeout(() => {
-                        this.triggerEvent(eventId, context);
-                    }, 1000); // 1秒後に再生
+                    this.autoMap = (context.mapSystem || window.mapSystem)?.currentMap;
+                    this.scheduleOnMap(() => this.triggerEvent(eventId, context), 1000, context.mapSystem); // 1秒後に再生
                     break; // 一度に一つだけ
                 }
             }
@@ -989,12 +1057,15 @@ class StoryEventSystem {
 
     // 特定マップ入場時の location イベントをチェック（index.html の onEnterMap から呼ぶ）
     checkLocationEvents(mapId, context) {
+        if (this.retryVictoryEvent(mapId, context)) return;
+        // 新規開始時、冒頭を読み終える前に広場を出た場合だけ再試行。
+        if (mapId === this.autoMap) this.checkAutoEvents(context);
         for (const [eventId, event] of this.events.entries()) {
             if (event.trigger === 'location' && event.location === mapId) {
                 const storyFlags = context.storyFlags || window.storyFlags || {};
                 if (storyFlags[`${eventId}_completed`]) continue;
                 // requiredFlags は triggerEvent 側で検証される
-                setTimeout(() => this.triggerEvent(eventId, context), 600);
+                this.scheduleOnMap(() => this.triggerEvent(eventId, context), 600, context.mapSystem);
                 break; // 一度に一つだけ
             }
         }

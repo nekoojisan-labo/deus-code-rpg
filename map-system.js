@@ -4737,7 +4737,8 @@ class MapSystem {
     // マップ遷移実行
     transitionToMap(mapId) {
         mapId = this.normalizeMapId(mapId);
-        if (!this.maps[mapId]) return false;
+        if (!this.maps[mapId] || this.transitioning) return false;
+        if (mapId !== this.currentMap) this.onLeaveMap?.();
 
         // 遷移元マップを記録（getSpawnPoint で「戻り先の入口」を特定する為。
         // currentMap は下の setTimeout 内で書き換わり、getSpawnPoint 実行時には

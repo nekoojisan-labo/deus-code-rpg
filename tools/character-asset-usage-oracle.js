@@ -35,7 +35,7 @@ check('VN dialogue falls back to bust png', /assets\/characters\/\$\{key\}_bust\
 check('status/menu face loads bust webp', /assets\/characters\/\$\{id\}_bust\.webp/.test(html));
 check('legacy menu portrait path loads bust png', /assets\/characters\/\$\{id\}_bust\.png/.test(html));
 check('story-events cache key is current bust version', story.includes('20260706-stand-bust-close-character-assets'));
-check('index loads bumped story-events script', html.includes('story-events.js?v=74'));
+check('index loads bumped story-events script', Number(html.match(/<script src="story-events\.js\?v=(\d+)"/)?.[1]) >= 75);
 check('no dialogue/status reference to removed portrait_vn_stage', !/(portrait_vn_stage|_portrait_vn\.webp|_portrait_vn\.png)/.test(html + story));
 check('no menu/status reference to old portrait webp', !/assets\/characters\/\$\{id\}_portrait\.webp/.test(html));
 

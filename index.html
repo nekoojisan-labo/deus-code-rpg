@@ -3734,19 +3734,19 @@
     <script src="se-system.js?v=1"></script>
     <script src="ui-panel.js?v=7"></script>
     <script src="save-system.js?v=2"></script>
-    <script src="battle-system.js?v=94"></script>
+    <script src="battle-system.js?v=95"></script>
     <script src="map-walkability-data.js?v=27"></script>
     <script src="object-catalog.js?v=2"></script>
     <script src="map-objects-data.js?v=42"></script>
     <script src="assets/characters/animations/kaito-timing.js"></script>
     <script src="assets/characters/animations/cast-timing.js"></script>
-    <script src="map-system.js?v=119"></script>
+    <script src="map-system.js?v=120"></script>
     <script src="map-system-grid.js"></script>
     <script src="player-grid-movement.js"></script>
     <script src="bgm-system.js?v=36"></script>
     <script src="party-system.js?v=50"></script>
     <script src="quest-system.js?v=9"></script>
-    <script src="story-events.js?v=74"></script>
+    <script src="story-events.js?v=75"></script>
 
     <script>
         const canvas = document.getElementById('gameCanvas');
@@ -4858,6 +4858,7 @@ function drawWalkChar(ctx, cx, footY, facing, isMoving, t, pal, scale){
 
             try {
                 storyEventSystem = new StoryEventSystem();
+                mapSystem.onLeaveMap = () => storyEventSystem.leaveMap();
                 console.log('[DEBUG] ✓ StoryEventSystem initialized');
             } catch (e) {
                 console.error('[ERROR] StoryEventSystem failed:', e);
@@ -5068,6 +5069,7 @@ function drawWalkChar(ctx, cx, footY, facing, isMoving, t, pal, scale){
                 const approachNpc = mapSystem.updateApproachNPCs(player.x, player.y, storyFlags);
                 if (approachNpc) {
                     handleApproachConversation(approachNpc);
+                    if (storyEventSystem?.currentEvent) storyEventSystem.currentEvent.approachNpc = approachNpc;
                     player.isMoving = false;
                     return; // 会話開始時はこのフレームの移動を止める
                 }
@@ -5483,7 +5485,7 @@ function drawWalkChar(ctx, cx, footY, facing, isMoving, t, pal, scale){
             battleSystem.startBattle(enemy, true, () => onRikuTrialWin());  // 勝利時のみ→正式同行イベント（敗北=通常GO）
         }
         function onRikuTrialWin() {
-            if (storyEventSystem) storyEventSystem.triggerEvent('recruit_riku_join', { storyFlags, player, partySystem, magicSystem });
+            if (storyEventSystem) storyEventSystem.triggerVictoryEvent('recruit_riku_join', { storyFlags, player, mapSystem, magicSystem, partySystem });
             else { joinMember('riku'); showMessage('リクが仲間に加わった！'); }
         }
         window.startFallenGodTrial = startFallenGodTrial;
@@ -5503,7 +5505,7 @@ function drawWalkChar(ctx, cx, footY, facing, isMoving, t, pal, scale){
             battleSystem.startBattle(enemy, true, () => onShrineGuardianWin());
         }
         function onShrineGuardianWin() {
-            if (storyEventSystem) storyEventSystem.triggerEvent('shrine_guardian_defeated', { storyFlags, player, partySystem, magicSystem, mapSystem });
+            if (storyEventSystem) storyEventSystem.triggerVictoryEvent('shrine_guardian_defeated', { storyFlags, player, mapSystem, magicSystem, partySystem });
             else { storyFlags.shrineGuardianDefeated = true; advancePriest(); }
         }
         window.startShrineGuardianBattle = startShrineGuardianBattle;
@@ -5540,7 +5542,7 @@ function drawWalkChar(ctx, cx, footY, facing, isMoving, t, pal, scale){
             battleSystem.startBattle(enemy, true, () => onYamiTrialWin());  // 勝利時のみ→加入（敗北=通常GO）
         }
         function onYamiTrialWin() {
-            if (storyEventSystem) storyEventSystem.triggerEvent('recruit_yami_join', { storyFlags, player, partySystem, magicSystem });
+            if (storyEventSystem) storyEventSystem.triggerVictoryEvent('recruit_yami_join', { storyFlags, player, mapSystem, magicSystem, partySystem });
             else { joinMember('yami'); showMessage('ヤミが仲間に加わった！'); }
         }
         window.startYamiTrial = startYamiTrial;
@@ -5585,19 +5587,19 @@ function drawWalkChar(ctx, cx, footY, facing, isMoving, t, pal, scale){
         function onBossDefeated(bossKey) {
             if (bossKey === 'corrupted_drone') {
                 storyFlags.bossDefeated = true;
-                if (storyEventSystem) storyEventSystem.triggerEvent('shrine_path_opens', { storyFlags, player, mapSystem, magicSystem, partySystem });
+                if (storyEventSystem) storyEventSystem.triggerVictoryEvent('shrine_path_opens', { storyFlags, player, mapSystem, magicSystem, partySystem });
                 else { storyFlags.chapter1_complete = true; storyFlags.shrine_unlocked = true; }
             } else if (bossKey === 'archon_deus') {
-                if (storyEventSystem) storyEventSystem.triggerEvent('archon_defeated', { storyFlags, player, mapSystem, magicSystem, partySystem });
+                if (storyEventSystem) storyEventSystem.triggerVictoryEvent('archon_defeated', { storyFlags, player, mapSystem, magicSystem, partySystem });
                 else { storyFlags.archonDefeated = true; }
             } else if (bossKey === 'arc_prime') {
-                if (storyEventSystem) storyEventSystem.triggerEvent('arc_defeated_ending', { storyFlags, player, mapSystem, magicSystem, partySystem });
+                if (storyEventSystem) storyEventSystem.triggerVictoryEvent('arc_defeated_ending', { storyFlags, player, mapSystem, magicSystem, partySystem });
                 else { storyFlags.arcDefeated = true; storyFlags.chapter3_complete = true; }  // ★クリアは真・デウス撃破へ移譲(gameClearedはここで立てない)
             } else if (bossKey === 'leviathan') {
-                if (storyEventSystem) storyEventSystem.triggerEvent('leviathan_defeated', { storyFlags, player, mapSystem, magicSystem, partySystem });
+                if (storyEventSystem) storyEventSystem.triggerVictoryEvent('leviathan_defeated', { storyFlags, player, mapSystem, magicSystem, partySystem });
                 else { storyFlags.leviathanDefeated = true; }
             } else if (bossKey === 'true_deus') {
-                if (storyEventSystem) storyEventSystem.triggerEvent('true_deus_ending', { storyFlags, player, mapSystem, magicSystem, partySystem });
+                if (storyEventSystem) storyEventSystem.triggerVictoryEvent('true_deus_ending', { storyFlags, player, mapSystem, magicSystem, partySystem });
                 else { storyFlags.trueDeus_defeated = true; storyFlags.chapter4_complete = true; storyFlags.gameCleared = true; }  // ★真の最終決戦=本編クリア点
             }
             refreshObjective();
@@ -5635,8 +5637,8 @@ function drawWalkChar(ctx, cx, footY, facing, isMoving, t, pal, scale){
         window.startTrueDeusBattle = () => startBossNpcBattle({ name: '真・デウス' }, 'true_deus');
 
         function checkInteractions() {
-            // ★戦闘直後(〜0.9s)は再発火を抑止。ボス撃破フラグ確定前のZ押下によるボス再戦を防ぐ。
-            if (window.battleSystem && battleSystem.justEndedBattle) return;
+            // 暗転中と戦闘直後は決定キーの持ち越しを抑止。
+            if (mapSystem.transitioning || (window.battleSystem && battleSystem.justEndedBattle)) return;
             const npc = mapSystem.checkNPCInteraction(player.x, player.y);
             const treasure = mapSystem.checkTreasureInteraction(player.x, player.y);
             const entrance = mapSystem.checkMapEntranceInteraction(player.x, player.y);
@@ -5902,6 +5904,8 @@ function drawWalkChar(ctx, cx, footY, facing, isMoving, t, pal, scale){
 
         // 全状態を現行 systems に適用（systems は startGame で new 済み前提）
         function applyGameState(data) {
+            mapSystem.onLeaveMap?.();
+            if (storyEventSystem) storyEventSystem.autoMap = null;
             if (data.player) Object.assign(player, data.player);
             if (data.storyFlags) {
                 for (const k in storyFlags) delete storyFlags[k];
@@ -5954,6 +5958,7 @@ function drawWalkChar(ctx, cx, footY, facing, isMoving, t, pal, scale){
             if (window.updateUI) updateUI();
             const m = mapSystem.maps[mapSystem.currentMap];
             if (m && m.bgm && bgmSystem) bgmSystem.changeFieldBGM(m.bgm);
+            storyEventSystem?.retryVictoryEvent(mapId, { storyFlags, player, mapSystem, magicSystem, partySystem });
             if (typeof refreshObjective === 'function') refreshObjective();
         }
 

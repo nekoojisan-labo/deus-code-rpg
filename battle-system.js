@@ -2589,8 +2589,7 @@ class BattleSystem {
         // 戦闘後は少し安全期間を設ける
         this.encounterSteps = 0;
         this.encounterThreshold = Math.floor(this.getRandomEncounterSteps('medium') * 1.5);
-        // ★戦闘終了直後のインタラクション再発火を封じる。ボス撃破フラグは onBossDefeat コールバック
-        //   (〜500ms後)で立つため、その窓でZ押下すると bossDefeated 未確定のままボス再戦が起きていた。
+        // 戦闘終了直後の決定キーによる再戦を防止。
         this.justEndedBattle = true;
         if (typeof setTimeout === 'function') setTimeout(() => { this.justEndedBattle = false; }, 900);
 
@@ -2612,9 +2611,8 @@ class BattleSystem {
 
         // ボス戦勝利時のコールバック実行
         if (wasBossBattle && victory && bossDefeatCallback) {
-            setTimeout(() => {
-                bossDefeatCallback(bossId);
-            }, 500);
+            // 移動操作に戻る前に勝利を確定し、別マップで撃破会話が始まる隙をなくす。
+            bossDefeatCallback(bossId);
         }
 
         // ⚠️ ボス撃破後イベントは onBossDefeat コールバック一本に統一する。
