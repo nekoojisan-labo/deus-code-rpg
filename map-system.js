@@ -3081,8 +3081,38 @@ class MapSystem {
         this.fieldClips.set(walkImage, directions);
     }
 
-    selectCharacterFrame(walkImage, idleImage, facing, isMoving, animTimeMs, clockMs, phaseMs = 0) {
-        const clip = this.fieldClips?.get(walkImage)?.[facing]?.[isMoving ? 'walk' : 'idle'];
+    // 表示中の向き・動作だけ読み込み、同じ素材を使う店員と呼び込みで共有。
+    getNPCClip(npc, path) {
+        if (!path || npc.hostile || npc.boss || typeof window === 'undefined') return null;
+        const cast = window.castTiming;
+        const actor = cast?.actors[path.split('?')[0].replace(/\.webp$/, '.png')];
+        if (!actor) return null;
+        const drone = actor === 'patrol_drone';
+        const facing = drone && !npc.isMoving ? 'original' : (npc.facing || 'down');
+        const motion = !npc.isMoving ? 'idle' : drone ? 'roam' : 'walk';
+        const key = actor + '_' + facing + '_' + motion;
+        const delays = cast.clips[key];
+        if (!delays) return null;
+
+        const cache = this.npcClips ||= new Map();
+        let clip = cache.get(key);
+        if (clip) {
+            cache.delete(key);
+        } else {
+            let cycle = 0;
+            const ends = delays.map(ms => (cycle += ms));
+            const image = new Image();
+            image.decoding = 'async';
+            image.src = 'assets/characters/animations/' + key + '.png';
+            clip = {image, ends, cycle};
+            if (cache.size >= 24) cache.delete(cache.keys().next().value);
+        }
+        cache.set(key, clip);
+        return this.readFieldFrame(clip, npc.isMoving, npc.animTime || 0,
+            this.getAnimClockMs(), this.getAnimPhaseMs(this.getNPCAnimPhaseKey(npc)));
+    }
+
+    readFieldFrame(clip, isMoving, animTimeMs, clockMs, phaseMs) {
         if (clip && clip.image.complete) {
             const {frameWidth: sw, frameHeight: sh} = this.walkSprite;
             const {image, ends, cycle} = clip;
@@ -3092,6 +3122,13 @@ class MapSystem {
                 return {image, idle: !isMoving, sx: col * sw, sy: 0, sw, sh};
             }
         }
+        return null;
+    }
+
+    selectCharacterFrame(walkImage, idleImage, facing, isMoving, animTimeMs, clockMs, phaseMs = 0) {
+        const clip = this.fieldClips?.get(walkImage)?.[facing]?.[isMoving ? 'walk' : 'idle'];
+        const frame = this.readFieldFrame(clip, isMoving, animTimeMs, clockMs, phaseMs);
+        if (frame) return frame;
         if (!isMoving && this.isUsableIdleSheet(idleImage, walkImage)) {
             return Object.assign({ image: idleImage, idle: true }, this.computeIdleFrame(facing, clockMs, phaseMs));
         }
@@ -3937,10 +3974,13 @@ class MapSystem {
     drawSingleNPC(ctx, npc, storyFlags) {
         if (!npc || this.isNPCHidden(npc, storyFlags)) return;
 
-        const spritePath = this.getNPCSpritePath(npc);
-        const sprite = spritePath ? this.loadSpriteImage(spritePath) : null;
-        const shopStaff = this.isShopStaffNPC(npc, spritePath);
         const position = this.worldToScreenPoint(npc.x, npc.y);
+        if (position.x < -64 || position.x > this.baseWidth + 64 ||
+            position.y < -32 || position.y > this.baseHeight + 100) return;
+        const spritePath = this.getNPCSpritePath(npc);
+        const frame = this.getNPCClip(npc, spritePath);
+        const sprite = !frame && spritePath ? this.loadSpriteImage(spritePath) : null;
+        const shopStaff = this.isShopStaffNPC(npc, spritePath);
 
         // 影（NPCも濃く・大きく）
         const shadowRadiusX = npc.boss ? 28 : (npc.hostile ? 19 : 16);
@@ -3950,13 +3990,14 @@ class MapSystem {
         ctx.ellipse(position.x, position.y + 4, shadowRadiusX, shadowRadiusY, 0, 0, Math.PI * 2);
         ctx.fill();
 
-        if (sprite && sprite.complete && sprite.naturalWidth > 0) {
-            if (this.isWalkSpriteSheet(spritePath, sprite)) {
-                // スプライトシート: 歩行中は歩行コマ、停止中は待機シートの呼吸4コマ(無い・読めない時は歩行シート列0)
-                const idlePath = this.getIdleSpritePath(spritePath);
-                const idleSprite = idlePath ? this.loadSpriteImage(idlePath) : null;
-                const f = this.selectCharacterFrame(sprite, idleSprite, npc.facing, npc.isMoving, npc.animTime || 0,
-                    this.getAnimClockMs(), this.getAnimPhaseMs(this.getNPCAnimPhaseKey(npc)));
+        if (frame || (sprite && sprite.complete && sprite.naturalWidth > 0)) {
+            if (frame && !this.isCharacterWalkSpritePath(spritePath)) {
+                // ドローンの上下動はコマに含まれる。元の浮遊演出は重ねない。
+                ctx.drawImage(frame.image, frame.sx, frame.sy, frame.sw, frame.sh,
+                    position.x - 25, position.y - 49, 50, 64);
+            } else if (frame || this.isWalkSpriteSheet(spritePath, sprite)) {
+                const f = frame || this.selectCharacterFrame(sprite, this.loadSpriteImage(this.getIdleSpritePath(spritePath)),
+                    npc.facing, npc.isMoving, npc.animTime || 0, this.getAnimClockMs(), this.getAnimPhaseMs(this.getNPCAnimPhaseKey(npc)));
                 const juice = this.computeWalkJuice(npc.isMoving, npc.animTime || 0);
                 const baseDw = npc.hostile ? 56 : 50, baseDh = npc.hostile ? 72 : 64;
                 const dw = Math.round(baseDw * juice.sx), dh = Math.round(baseDh * juice.sy);

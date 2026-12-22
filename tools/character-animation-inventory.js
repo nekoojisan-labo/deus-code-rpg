@@ -1,5 +1,4 @@
-// map-transition-spawn-oracle.js
-// 全マップ出口の戻り関係・設定スポーンの再現性・安全性・薄すぎるトリガーを検査する。
+// Resolve actual NPC sprites and link every placement to a shared field animation.
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
@@ -56,6 +55,40 @@ for(const [mapId,map] of Object.entries(ms.maps)) for(const [index,npc] of (map.
  const sprite=ms.getNPCSpritePath(npc);
  rows.push({map:mapId,mapName:map.name,index,id:npc.id||null,name:npc.name,emoji:npc.emoji||null,sprite,spriteExists:sprite?fs.existsSync(path.join(root,sprite.split('?')[0])):false,walkSprite:ms.isCharacterWalkSpritePath(sprite),hostile:!!npc.hostile,boss:!!npc.boss,static:!!npc.static,shop:!!npc.shop,motion:ms.getNPCMotionSpec(npc),classification:sprite&&sprite.includes('/objects/')?'object':(npc.hostile||npc.boss)?'enemy':sprite&&sprite.includes('/characters/')?'human':'nonhuman_npc',animationNeeds:{idle:true,walkFourDirections:!!ms.getNPCMotionSpec(npc),directionalIdle:ms.isCharacterWalkSpritePath(sprite)},basis:'Evaluated MapSystem constructor and getNPCSpritePath/getNPCMotionSpec; classification provisional for non-character sprites'});
 }
-const data={generatedAt:new Date().toISOString(),sourceRevision:'b7d79fe + Kaito field prototype',player:{id:'kaito',name:'カイト',maps:Object.keys(ms.maps),clips:require('../docs/character-gif-generation-plan.json').actors.find(a=>a.id==='kaito').jobs.map(({id,direction,motion,gif,atlas,status,verification})=>({id,direction,motion,gif,atlas,status,verification})),sprite:'assets/characters/sprites/kaito_walk.webp',animationNeeds:{idle:true,walkFourDirections:true,directionalIdle:true}},npcInstances:rows,summary:{maps:Object.keys(ms.maps).length,npcInstances:rows.length,uniqueResolvedSprites:[...new Set(rows.map(r=>r.sprite).filter(Boolean))],missingOrNonWalk:rows.filter(r=>!r.walkSprite).map(r=>({map:r.map,name:r.name,sprite:r.sprite,classification:r.classification}))}};
+const actors = require('../docs/character-gif-generation-plan.json').actors;
+const byPath = new Map(actors.map(actor=>[actor.source,actor]));
+for (const row of rows) {
+  if (!['human','nonhuman_npc'].includes(row.classification)) continue;
+  const actor=byPath.get(row.sprite);
+  if (!actor) throw Error('Unmapped NPC '+row.name);
+  row.animationActor=actor.id;
+}
+const catalog = actors.map(actor=>({
+  id:actor.id,
+  sprite:actor.source,
+  maps:actor.id==='kaito' ? Object.keys(ms.maps) :
+    [...new Set(rows.filter(r=>r.animationActor===actor.id).map(r=>r.map))],
+  clips:actor.jobs.map(({id,direction,motion,gif,atlas,status,verification})=>{
+    for(const file of [gif,atlas]) {
+      if (!file || !fs.existsSync(path.join(root,file))) throw Error('Missing '+id);
+    }
+    return {id,direction,motion,gif,atlas,status,verification};
+  })
+}));
+const data={
+  generatedAt:new Date().toISOString(),
+  sourceRevision:'b7d79fe + Kaito and field cast',
+  player:{...catalog.find(a=>a.id==='kaito'),name:'カイト',sprite:'assets/characters/sprites/kaito_walk.webp',
+    animationNeeds:{idle:true,walkFourDirections:true,directionalIdle:true}},
+  npcInstances:rows,
+  npcActors:catalog.filter(actor=>actor.id!=='kaito'),
+  summary:{
+    maps:Object.keys(ms.maps).length,npcInstances:rows.length,
+    fieldClips:catalog.reduce((sum,a)=>sum+a.clips.length,0),
+    reserve:catalog.filter(a=>!a.maps.length).map(a=>a.id),
+    uniqueResolvedSprites:[...new Set(rows.map(r=>r.sprite).filter(Boolean))],
+    missingOrNonWalk:rows.filter(r=>!r.walkSprite).map(r=>({map:r.map,name:r.name,sprite:r.sprite,classification:r.classification}))
+  }
+};
 fs.writeFileSync(path.join(root,'docs/character-animation-inventory.json'),JSON.stringify(data,null,2)+'\n');
 console.log(JSON.stringify(data.summary,null,2));
