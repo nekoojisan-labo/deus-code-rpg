@@ -1,0 +1,57 @@
+=== マップ出入りの体感検査（実コードを1フレームずつ） ===
+遷移 | 入るキー | 到着点/向き | A1 すぐ戻る | A2 押し続け | A3 離して戻る | A4 向き
+deep_tunnel -> subway_concourse_a | up | 277,198/down | 0f | - | 0f | OK
+deep_tunnel -> deep_tunnel_2 | down | 620,116/down | 20f | - | 51f | OK
+deep_tunnel_2 -> deep_tunnel | up | 620,566/up | 12f | - | 42f | OK
+deep_tunnel_2 -> deep_tunnel_3 | down | 622,61/down | 1f | - | 32f | OK
+shop_weapon -> shopping_street_north | down | 212,226/down | 0f | - | 8f | OK
+shop_armor -> shopping_street_north | down | 177,578/down | 0f | - | 2f | OK
+shop_item -> shopping_street_north | down | 1054,577/down | 0f | - | 2f | OK
+shop_magic -> shopping_street_north | down | 1008,243/down | 0f | - | 11f | OK
+shop_inn -> shopping_street_south | down | 284,335/down | 0f | - | 29f | OK
+shop_guild -> shopping_street_south | down | 880,313/down | 0f | - | 12f | OK
+shop_bank -> shopping_street_south | down | 618,684/down | 0f | - | 0f | OK
+shop_black_market -> black_market_entrance | down | 618,319/down | 0f | - | 22f | OK
+house_1 -> residential_street | down | 663,302/down | 0f | - | 23f | OK
+shrine_inner -> shrine_south_gate | down | 620,174/down | 2f | - | 32f | OK
+tokyo_gov_floor2 -> tokyo_gov_approach | down | 639,217/down | 8f | - | 38f | OK
+tokyo_gov_floor2 -> tokyo_gov_floor3 | up | 622,606/up | 1f | - | 31f | OK
+tokyo_gov_floor3 -> tokyo_gov_floor2 | down | 622,61/down | 1f | - | 32f | OK
+deep_tunnel_3 -> deep_tunnel_2 | up | 649,577/up | 11f | - | 42f | OK
+deep_tunnel_3 -> deep_tunnel_4 | down | 622,61/down | 1f | - | 32f | OK
+deep_tunnel_4 -> deep_tunnel_3 | up | 622,606/up | 1f | - | 32f | OK
+deep_tunnel_4 -> deep_tunnel_boss | down | 622,606/up | 1f | - | 0f | OK
+deep_tunnel_boss -> deep_tunnel_4 | down | 622,606/up | 1f | - | 0f | OK
+shinjuku_center_plaza -> shrine_south_gate | up | 626,590/up | 1f | - | 32f | OK
+shinjuku_center_plaza -> shopping_street_north | down | 622,108/down | 1f | - | 32f | OK
+shinjuku_center_plaza -> tokyo_gov_approach | right | 108,301/right | 1f | - | 32f | OK
+shinjuku_center_plaza -> shinjuku_station_gate | left | 1024,377/left | 1f | - | 32f | OK
+shinjuku_station_gate -> shinjuku_center_plaza | right | 108,369/right | 1f | - | 32f | OK
+shinjuku_station_gate -> subway_concourse_a | up | 622,108/down | 1f | - | 0f | OK
+subway_concourse_a -> shinjuku_station_gate | up | 1082,645/down | 0f | - | 0f | OK
+subway_concourse_a -> deep_tunnel | up | 310,202/down | 0f | - | 0f | OK
+shopping_street_north -> shinjuku_center_plaza | up | 625,590/up | 1f | - | 32f | OK
+shopping_street_north -> shopping_street_south | down | 615,108/down | 1f | - | 32f | OK
+shopping_street_north -> shop_weapon | up | 400,384/up | 1f | - | 23f | OK
+shopping_street_north -> shop_magic | up | 400,380/up | 3f | - | 23f | OK
+shopping_street_north -> shop_armor | up | 400,380/up | 3f | - | 23f | OK
+shopping_street_north -> shop_item | up | 400,380/up | 3f | - | 23f | OK
+shopping_street_south -> shopping_street_north | up | 622,590/up | 1f | - | 31f | OK
+shopping_street_south -> residential_street | right | 108,349/right | 1f | - | 31f | OK
+shopping_street_south -> black_market_entrance | left | 1105,349/left | 1f | - | 31f | OK
+shopping_street_south -> shop_inn | up | 400,380/up | 3f | - | 23f | OK
+shopping_street_south -> shop_guild | up | 400,380/up | 3f | - | 23f | OK
+shopping_street_south -> shop_bank | up | 400,380/up | 3f | - | 25f | OK
+black_market_entrance -> shopping_street_south | right | 212,605/right | 0f | - | 17f | OK
+black_market_entrance -> shop_black_market | up | 400,380/up | 3f | - | 23f | OK
+residential_street -> shopping_street_south | left | 1068,377/left | 11f | - | 25f | OK
+residential_street -> house_1 | up | 620,597/up | 8f | - | 38f | OK
+shrine_south_gate -> shinjuku_center_plaza | down | 625,185/down | 1f | - | 31f | OK
+shrine_south_gate -> biodome_gate | right | 111,400/right | 1f | - | 31f | OK
+shrine_south_gate -> shrine_inner | up | 622,606/up | 1f | - | 31f | OK
+tokyo_gov_approach -> shinjuku_center_plaza | left | 1133,355/left | 1f | - | 31f | OK
+tokyo_gov_approach -> tokyo_gov_floor2 | up | 622,606/up | 1f | - | 31f | OK
+biodome_gate -> shrine_south_gate | left | 1025,395/left | 4f | - | 34f | OK
+
+遷移 52 件・自動扉 13 件を検査
+✅ 全PASS: 出口の正面から入れる／入る通路の幅／出口の判定と絵の入口の一致／到着→すぐ戻れる／押し続けで戻されない／離せば戻れる／向き／自動扉の斜め進入／案内1回／セーブ判定／矢印／開始位置／闇市の切れ込みと案内位置

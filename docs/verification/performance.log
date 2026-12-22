@@ -1,0 +1,18 @@
+before {
+  samples: 215,
+  frameMs: 16.699999999999818,
+  updateAndDrawMs: 0.6999999999534339,
+  inputToNextFrameMs: 8.800000000046566,
+  heap: 5873072,
+  player: [ 625, 414 ],
+  clips: false
+}
+after {
+  samples: 222,
+  frameMs: 16.699999999999818,
+  updateAndDrawMs: 1.3000000000465661,
+  inputToNextFrameMs: 5.800000000046566,
+  heap: 5272378,
+  player: [ 625, 435 ],
+  clips: true
+}

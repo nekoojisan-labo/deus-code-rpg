@@ -1,0 +1,40 @@
+keyboard 1 [ 'black_market_entrance', 1105, 349, 'left', false, false ]
+keyboard 2 [ 'shop_black_market', 400, 380, 'up', false, false ]
+keyboard 3 [ 'black_market_entrance', 618, 319, 'down', false, false ]
+keyboard 4 [ 'shopping_street_south', 212, 605, 'right', false, false ]
+keyboard {
+  left_idle: [ 3, 4, 5, 6, 7, 0 ],
+  left_walk: [
+    0, 1, 2, 3,
+    4, 5, 6, 7
+  ],
+  up_walk: [ 0 ],
+  up_idle: [ 0, 1, 2 ],
+  down_walk: [ 0 ],
+  down_idle: [ 2, 3, 4, 5 ],
+  right_walk: [
+    0, 1, 2, 3,
+    4, 5, 6, 7
+  ],
+  right_idle: [ 4, 5, 6, 7 ]
+}
+touch 1 [ 'black_market_entrance', 1105, 349, 'left', false, false ]
+touch 2 [ 'shop_black_market', 400, 380, 'up', false, false ]
+touch 3 [ 'black_market_entrance', 618, 319, 'down', false, false ]
+touch 4 [ 'shopping_street_south', 212, 605, 'right', false, false ]
+touch {
+  left_idle: [ 3, 4, 5, 6, 7, 0 ],
+  left_walk: [
+    0, 1, 2, 3,
+    4, 5, 6, 7
+  ],
+  up_walk: [ 0 ],
+  up_idle: [ 0, 1, 2 ],
+  down_walk: [ 0 ],
+  down_idle: [ 2, 3, 4, 5 ],
+  right_walk: [
+    0, 1, 2, 3,
+    4, 5, 6, 7
+  ],
+  right_idle: [ 4, 5, 6, 7, 0 ]
+}

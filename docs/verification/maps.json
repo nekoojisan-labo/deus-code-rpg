@@ -1,0 +1,1402 @@
+[
+  {
+    "map": "deep_tunnel",
+    "to": "subway_concourse_a",
+    "dir": "up",
+    "spawn": {
+      "x": 310,
+      "y": 202,
+      "facing": "down"
+    },
+    "boxes": [
+      [
+        213.1563720703125,
+        93,
+        195.687255859375,
+        24
+      ]
+    ],
+    "pos": {
+      "x": 310,
+      "y": 202
+    },
+    "file": "00.jpg",
+    "hit": false
+  },
+  {
+    "map": "deep_tunnel",
+    "to": "deep_tunnel_2",
+    "dir": "south",
+    "gate": "leviathanDefeated",
+    "spawn": {
+      "x": 620,
+      "y": 566,
+      "facing": "up"
+    },
+    "boxes": [
+      [
+        264.5133743286133,
+        388,
+        194.97325134277344,
+        24
+      ]
+    ],
+    "pos": {
+      "x": 400,
+      "y": 318
+    },
+    "file": "01.jpg",
+    "hit": false
+  },
+  {
+    "map": "deep_tunnel_2",
+    "to": "deep_tunnel",
+    "dir": "north",
+    "spawn": {
+      "x": 620,
+      "y": 116,
+      "facing": "down"
+    },
+    "boxes": [
+      [
+        302.5133743286133,
+        4,
+        194.97325134277344,
+        24
+      ]
+    ],
+    "pos": {
+      "x": 400,
+      "y": 116
+    },
+    "file": "02.jpg",
+    "hit": false
+  },
+  {
+    "map": "deep_tunnel_2",
+    "to": "deep_tunnel_3",
+    "dir": "south",
+    "spawn": {
+      "x": 649,
+      "y": 577,
+      "facing": "up"
+    },
+    "boxes": [
+      [
+        273.5133743286133,
+        392,
+        194.97325134277344,
+        24
+      ]
+    ],
+    "pos": {
+      "x": 400,
+      "y": 329
+    },
+    "file": "03.jpg",
+    "hit": false
+  },
+  {
+    "map": "shop_weapon",
+    "to": "shopping_street_north",
+    "dir": "south",
+    "spawn": {
+      "x": 400,
+      "y": 384,
+      "facing": "up"
+    },
+    "boxes": [
+      [
+        320.64329528808594,
+        418,
+        158.71340942382812,
+        24
+      ]
+    ],
+    "pos": {
+      "x": 400,
+      "y": 384
+    },
+    "file": "04.jpg",
+    "hit": false
+  },
+  {
+    "map": "shop_armor",
+    "to": "shopping_street_north",
+    "dir": "south",
+    "spawn": {
+      "x": 400,
+      "y": 380,
+      "facing": "up"
+    },
+    "boxes": [
+      [
+        320.64329528808594,
+        418,
+        158.71340942382812,
+        24
+      ]
+    ],
+    "pos": {
+      "x": 400,
+      "y": 380
+    },
+    "file": "05.jpg",
+    "hit": false
+  },
+  {
+    "map": "shop_item",
+    "to": "shopping_street_north",
+    "dir": "south",
+    "spawn": {
+      "x": 400,
+      "y": 380,
+      "facing": "up"
+    },
+    "boxes": [
+      [
+        320.64329528808594,
+        418,
+        158.71340942382812,
+        24
+      ]
+    ],
+    "pos": {
+      "x": 400,
+      "y": 380
+    },
+    "file": "06.jpg",
+    "hit": false
+  },
+  {
+    "map": "shop_magic",
+    "to": "shopping_street_north",
+    "dir": "south",
+    "spawn": {
+      "x": 400,
+      "y": 380,
+      "facing": "up"
+    },
+    "boxes": [
+      [
+        320.64329528808594,
+        418,
+        158.71340942382812,
+        24
+      ]
+    ],
+    "pos": {
+      "x": 400,
+      "y": 380
+    },
+    "file": "07.jpg",
+    "hit": false
+  },
+  {
+    "map": "shop_inn",
+    "to": "shopping_street_south",
+    "dir": "south",
+    "spawn": {
+      "x": 400,
+      "y": 380,
+      "facing": "up"
+    },
+    "boxes": [
+      [
+        320.64329528808594,
+        418,
+        158.71340942382812,
+        24
+      ]
+    ],
+    "pos": {
+      "x": 400,
+      "y": 380
+    },
+    "file": "08.jpg",
+    "hit": false
+  },
+  {
+    "map": "shop_guild",
+    "to": "shopping_street_south",
+    "dir": "south",
+    "spawn": {
+      "x": 400,
+      "y": 380,
+      "facing": "up"
+    },
+    "boxes": [
+      [
+        320.64329528808594,
+        418,
+        158.71340942382812,
+        24
+      ]
+    ],
+    "pos": {
+      "x": 400,
+      "y": 380
+    },
+    "file": "09.jpg",
+    "hit": false
+  },
+  {
+    "map": "shop_bank",
+    "to": "shopping_street_south",
+    "dir": "south",
+    "spawn": {
+      "x": 400,
+      "y": 380,
+      "facing": "up"
+    },
+    "boxes": [
+      [
+        320.64329528808594,
+        418,
+        158.71340942382812,
+        24
+      ]
+    ],
+    "pos": {
+      "x": 400,
+      "y": 380
+    },
+    "file": "10.jpg",
+    "hit": false
+  },
+  {
+    "map": "shop_black_market",
+    "to": "black_market_entrance",
+    "dir": "south",
+    "spawn": {
+      "x": 400,
+      "y": 380,
+      "facing": "up"
+    },
+    "boxes": [
+      [
+        334.6432342529297,
+        418,
+        130.71353149414062,
+        24
+      ]
+    ],
+    "pos": {
+      "x": 400,
+      "y": 380
+    },
+    "file": "11.jpg",
+    "hit": false
+  },
+  {
+    "map": "house_1",
+    "to": "residential_street",
+    "dir": "south",
+    "spawn": {
+      "x": 620,
+      "y": 597,
+      "facing": "up"
+    },
+    "boxes": [
+      [
+        339.6432342529297,
+        412,
+        130.71353149414062,
+        24
+      ]
+    ],
+    "pos": {
+      "x": 400,
+      "y": 349
+    },
+    "file": "12.jpg",
+    "hit": false
+  },
+  {
+    "map": "shrine_inner",
+    "to": "shrine_south_gate",
+    "dir": "south",
+    "spawn": {
+      "x": 622,
+      "y": 606,
+      "facing": "up"
+    },
+    "boxes": [
+      [
+        326.6432647705078,
+        392,
+        144.71347045898438,
+        24
+      ]
+    ],
+    "pos": {
+      "x": 400,
+      "y": 358
+    },
+    "file": "13.jpg",
+    "hit": false
+  },
+  {
+    "map": "tokyo_gov_floor2",
+    "to": "tokyo_gov_approach",
+    "dir": "south",
+    "spawn": {
+      "x": 622,
+      "y": 606,
+      "facing": "up"
+    },
+    "boxes": [
+      [
+        313.0633239746094,
+        392,
+        171.87335205078125,
+        24
+      ]
+    ],
+    "pos": {
+      "x": 400,
+      "y": 358
+    },
+    "file": "14.jpg",
+    "hit": false
+  },
+  {
+    "map": "tokyo_gov_floor2",
+    "to": "tokyo_gov_floor3",
+    "dir": "north",
+    "spawn": {
+      "x": 622,
+      "y": 61,
+      "facing": "down"
+    },
+    "boxes": [
+      [
+        434,
+        4,
+        144.71347045898438,
+        24
+      ]
+    ],
+    "pos": {
+      "x": 400,
+      "y": 61
+    },
+    "file": "15.jpg",
+    "hit": false
+  },
+  {
+    "map": "tokyo_gov_floor3",
+    "to": "tokyo_gov_floor2",
+    "dir": "south",
+    "spawn": {
+      "x": 622,
+      "y": 606,
+      "facing": "up"
+    },
+    "boxes": [
+      [
+        336.51322174072266,
+        392,
+        124.97355651855469,
+        24
+      ]
+    ],
+    "pos": {
+      "x": 400,
+      "y": 358
+    },
+    "file": "16.jpg",
+    "hit": false
+  },
+  {
+    "map": "deep_tunnel_3",
+    "to": "deep_tunnel_2",
+    "dir": "north",
+    "spawn": {
+      "x": 622,
+      "y": 61,
+      "facing": "down"
+    },
+    "boxes": [
+      [
+        434,
+        4,
+        194.97325134277344,
+        24
+      ]
+    ],
+    "pos": {
+      "x": 400,
+      "y": 61
+    },
+    "file": "17.jpg",
+    "hit": false
+  },
+  {
+    "map": "deep_tunnel_3",
+    "to": "deep_tunnel_4",
+    "dir": "south",
+    "spawn": {
+      "x": 622,
+      "y": 606,
+      "facing": "up"
+    },
+    "boxes": [
+      [
+        266.5135269165039,
+        392,
+        264.9729461669922,
+        24
+      ]
+    ],
+    "pos": {
+      "x": 400,
+      "y": 358
+    },
+    "file": "18.jpg",
+    "hit": false
+  },
+  {
+    "map": "deep_tunnel_4",
+    "to": "deep_tunnel_3",
+    "dir": "north",
+    "spawn": {
+      "x": 622,
+      "y": 61,
+      "facing": "down"
+    },
+    "boxes": [
+      [
+        434,
+        4,
+        194.97325134277344,
+        24
+      ]
+    ],
+    "pos": {
+      "x": 400,
+      "y": 61
+    },
+    "file": "19.jpg",
+    "hit": false
+  },
+  {
+    "map": "deep_tunnel_4",
+    "to": "deep_tunnel_boss",
+    "dir": "south",
+    "spawn": {
+      "x": 622,
+      "y": 606,
+      "facing": "up"
+    },
+    "boxes": [
+      [
+        346.4111862182617,
+        392,
+        105.17762756347656,
+        24
+      ]
+    ],
+    "pos": {
+      "x": 400,
+      "y": 358
+    },
+    "file": "20.jpg",
+    "hit": false
+  },
+  {
+    "map": "deep_tunnel_boss",
+    "to": "deep_tunnel_4",
+    "dir": "south",
+    "spawn": {
+      "x": 622,
+      "y": 606,
+      "facing": "up"
+    },
+    "boxes": [
+      [
+        266.5135269165039,
+        392,
+        264.9729461669922,
+        24
+      ]
+    ],
+    "pos": {
+      "x": 400,
+      "y": 358
+    },
+    "file": "21.jpg",
+    "hit": false
+  },
+  {
+    "map": "shinjuku_center_plaza",
+    "to": "shrine_south_gate",
+    "dir": "north",
+    "gate": "chapter1_complete",
+    "spawn": {
+      "x": 625,
+      "y": 185,
+      "facing": "down"
+    },
+    "boxes": [
+      [
+        326.6432647705078,
+        66,
+        144.71347045898438,
+        24
+      ]
+    ],
+    "pos": {
+      "x": 400,
+      "y": 185
+    },
+    "file": "22.jpg",
+    "hit": false
+  },
+  {
+    "map": "shinjuku_center_plaza",
+    "to": "shopping_street_north",
+    "dir": "south",
+    "spawn": {
+      "x": 625,
+      "y": 590,
+      "facing": "up"
+    },
+    "boxes": [
+      [
+        320.64329528808594,
+        399,
+        158.71340942382812,
+        24
+      ]
+    ],
+    "pos": {
+      "x": 400,
+      "y": 342
+    },
+    "file": "23.jpg",
+    "hit": false
+  },
+  {
+    "map": "shinjuku_center_plaza",
+    "to": "tokyo_gov_approach",
+    "dir": "east",
+    "gate": "yamiJoined",
+    "spawn": {
+      "x": 1133,
+      "y": 355,
+      "facing": "left"
+    },
+    "boxes": [
+      [
+        111.64326477050781,
+        4,
+        144.71347045898438,
+        24
+      ],
+      [
+        620.1266479492188,
+        253,
+        171.87335205078125,
+        24
+      ]
+    ],
+    "pos": {
+      "x": 693,
+      "y": 225
+    },
+    "file": "24.jpg",
+    "hit": false
+  },
+  {
+    "map": "shinjuku_center_plaza",
+    "to": "shinjuku_station_gate",
+    "dir": "west",
+    "spawn": {
+      "x": 108,
+      "y": 369,
+      "facing": "right"
+    },
+    "boxes": [
+      [
+        551.6432647705078,
+        4,
+        144.71347045898438,
+        24
+      ],
+      [
+        8,
+        253,
+        130.71353149414062,
+        24
+      ]
+    ],
+    "pos": {
+      "x": 108,
+      "y": 225
+    },
+    "file": "25.jpg",
+    "hit": false
+  },
+  {
+    "map": "shinjuku_station_gate",
+    "to": "shinjuku_center_plaza",
+    "dir": "east",
+    "spawn": {
+      "x": 1024,
+      "y": 377,
+      "facing": "left"
+    },
+    "boxes": [
+      [
+        599.6432342529297,
+        253,
+        130.71353149414062,
+        24
+      ],
+      [
+        531.1563720703125,
+        372,
+        195.687255859375,
+        24
+      ]
+    ],
+    "pos": {
+      "x": 584,
+      "y": 225
+    },
+    "file": "26.jpg",
+    "hit": false
+  },
+  {
+    "map": "shinjuku_station_gate",
+    "to": "subway_concourse_a",
+    "dir": "up",
+    "gate": "chapter1_started",
+    "spawn": {
+      "x": 1082,
+      "y": 645,
+      "facing": "down"
+    },
+    "boxes": [
+      [
+        599.6432342529297,
+        71,
+        130.71353149414062,
+        24
+      ],
+      [
+        531.1563720703125,
+        276,
+        195.687255859375,
+        24
+      ]
+    ],
+    "pos": {
+      "x": 642,
+      "y": 397
+    },
+    "file": "27.jpg",
+    "hit": false
+  },
+  {
+    "map": "subway_concourse_a",
+    "to": "shinjuku_station_gate",
+    "dir": "north",
+    "spawn": {
+      "x": 622,
+      "y": 108,
+      "facing": "down"
+    },
+    "boxes": [
+      [
+        434,
+        27,
+        130.71353149414062,
+        24
+      ],
+      [
+        8,
+        93,
+        194.97325134277344,
+        24
+      ]
+    ],
+    "pos": {
+      "x": 400,
+      "y": 108
+    },
+    "file": "28.jpg",
+    "hit": false
+  },
+  {
+    "map": "subway_concourse_a",
+    "to": "deep_tunnel",
+    "dir": "up",
+    "gate": "arcDefeated",
+    "spawn": {
+      "x": 277,
+      "y": 198,
+      "facing": "down"
+    },
+    "boxes": [
+      [
+        555.6432342529297,
+        27,
+        130.71353149414062,
+        24
+      ],
+      [
+        213.51337432861328,
+        93,
+        194.97325134277344,
+        24
+      ]
+    ],
+    "pos": {
+      "x": 277,
+      "y": 198
+    },
+    "file": "29.jpg",
+    "hit": false
+  },
+  {
+    "map": "shopping_street_north",
+    "to": "shinjuku_center_plaza",
+    "dir": "north",
+    "spawn": {
+      "x": 622,
+      "y": 108,
+      "facing": "down"
+    },
+    "boxes": [
+      [
+        434,
+        27,
+        130.71353149414062,
+        24
+      ],
+      [
+        8,
+        106,
+        158.71340942382812,
+        24
+      ],
+      [
+        633.2865905761719,
+        131,
+        158.71340942382812,
+        24
+      ]
+    ],
+    "pos": {
+      "x": 400,
+      "y": 108
+    },
+    "file": "30.jpg",
+    "hit": false
+  },
+  {
+    "map": "shopping_street_north",
+    "to": "shopping_street_south",
+    "dir": "south",
+    "spawn": {
+      "x": 622,
+      "y": 590,
+      "facing": "up"
+    },
+    "boxes": [
+      [
+        319.64329528808594,
+        399,
+        158.71340942382812,
+        24
+      ]
+    ],
+    "pos": {
+      "x": 400,
+      "y": 342
+    },
+    "file": "31.jpg",
+    "hit": false
+  },
+  {
+    "map": "shopping_street_north",
+    "to": "shop_weapon",
+    "dir": "up",
+    "spawn": {
+      "x": 212,
+      "y": 226,
+      "facing": "down"
+    },
+    "boxes": [
+      [
+        555.6432342529297,
+        26,
+        130.71353149414062,
+        24
+      ],
+      [
+        129.64329528808594,
+        105,
+        158.71340942382812,
+        24
+      ]
+    ],
+    "pos": {
+      "x": 212,
+      "y": 225
+    },
+    "file": "32.jpg",
+    "hit": false
+  },
+  {
+    "map": "shopping_street_north",
+    "to": "shop_magic",
+    "dir": "up",
+    "spawn": {
+      "x": 1008,
+      "y": 243,
+      "facing": "down"
+    },
+    "boxes": [
+      [
+        115.64323425292969,
+        9,
+        130.71353149414062,
+        24
+      ],
+      [
+        488.64329528808594,
+        113,
+        158.71340942382812,
+        24
+      ]
+    ],
+    "pos": {
+      "x": 568,
+      "y": 225
+    },
+    "file": "33.jpg",
+    "hit": false
+  },
+  {
+    "map": "shopping_street_north",
+    "to": "shop_armor",
+    "dir": "up",
+    "spawn": {
+      "x": 177,
+      "y": 578,
+      "facing": "down"
+    },
+    "boxes": [
+      [
+        541.6432952880859,
+        399,
+        158.71340942382812,
+        24
+      ],
+      [
+        96.64329528808594,
+        229,
+        158.71340942382812,
+        24
+      ]
+    ],
+    "pos": {
+      "x": 177,
+      "y": 330
+    },
+    "file": "34.jpg",
+    "hit": false
+  },
+  {
+    "map": "shopping_street_north",
+    "to": "shop_item",
+    "dir": "up",
+    "spawn": {
+      "x": 1054,
+      "y": 577,
+      "facing": "down"
+    },
+    "boxes": [
+      [
+        101.64329528808594,
+        399,
+        158.71340942382812,
+        24
+      ],
+      [
+        538.6432952880859,
+        230,
+        158.71340942382812,
+        24
+      ]
+    ],
+    "pos": {
+      "x": 614,
+      "y": 329
+    },
+    "file": "35.jpg",
+    "hit": false
+  },
+  {
+    "map": "shopping_street_south",
+    "to": "shopping_street_north",
+    "dir": "north",
+    "spawn": {
+      "x": 615,
+      "y": 108,
+      "facing": "down"
+    },
+    "boxes": [
+      [
+        436,
+        27,
+        158.71340942382812,
+        24
+      ],
+      [
+        8,
+        192,
+        158.71340942382812,
+        24
+      ],
+      [
+        606.4112167358398,
+        190,
+        119.17756652832031,
+        24
+      ]
+    ],
+    "pos": {
+      "x": 400,
+      "y": 108
+    },
+    "file": "36.jpg",
+    "hit": false
+  },
+  {
+    "map": "shopping_street_south",
+    "to": "residential_street",
+    "dir": "east",
+    "spawn": {
+      "x": 1068,
+      "y": 377,
+      "facing": "left"
+    },
+    "boxes": [
+      [
+        661.2864685058594,
+        166,
+        130.71353149414062,
+        24
+      ],
+      [
+        381.41121673583984,
+        38,
+        119.17756652832031,
+        24
+      ]
+    ],
+    "pos": {
+      "x": 628,
+      "y": 225
+    },
+    "file": "37.jpg",
+    "hit": false
+  },
+  {
+    "map": "shopping_street_south",
+    "to": "black_market_entrance",
+    "dir": "left",
+    "gate": "rikuJoined",
+    "spawn": {
+      "x": 212,
+      "y": 605,
+      "facing": "right"
+    },
+    "boxes": [
+      [
+        113.64323425292969,
+        253,
+        130.71353149414062,
+        24
+      ],
+      [
+        203.64329528808594,
+        4,
+        158.71340942382812,
+        24
+      ],
+      [
+        559.4112167358398,
+        323,
+        119.17756652832031,
+        24
+      ]
+    ],
+    "pos": {
+      "x": 212,
+      "y": 357
+    },
+    "file": "38.jpg",
+    "hit": false
+  },
+  {
+    "map": "shopping_street_south",
+    "to": "shop_inn",
+    "dir": "up",
+    "spawn": {
+      "x": 284,
+      "y": 335,
+      "facing": "down"
+    },
+    "boxes": [
+      [
+        113.64323425292969,
+        376,
+        130.71353149414062,
+        24
+      ],
+      [
+        203.64329528808594,
+        82,
+        158.71340942382812,
+        24
+      ]
+    ],
+    "pos": {
+      "x": 284,
+      "y": 225
+    },
+    "file": "39.jpg",
+    "hit": false
+  },
+  {
+    "map": "shopping_street_south",
+    "to": "shop_guild",
+    "dir": "up",
+    "spawn": {
+      "x": 880,
+      "y": 313,
+      "facing": "down"
+    },
+    "boxes": [
+      [
+        661.2864685058594,
+        230,
+        130.71353149414062,
+        24
+      ],
+      [
+        381.41121673583984,
+        102,
+        119.17756652832031,
+        24
+      ]
+    ],
+    "pos": {
+      "x": 440,
+      "y": 225
+    },
+    "file": "40.jpg",
+    "hit": false
+  },
+  {
+    "map": "shopping_street_south",
+    "to": "shop_bank",
+    "dir": "up",
+    "spawn": {
+      "x": 618,
+      "y": 684,
+      "facing": "down"
+    },
+    "boxes": [
+      [
+        8,
+        4,
+        158.71340942382812,
+        24
+      ],
+      [
+        603.4112167358398,
+        4,
+        119.17756652832031,
+        24
+      ],
+      [
+        341.41121673583984,
+        323,
+        119.17756652832031,
+        24
+      ]
+    ],
+    "pos": {
+      "x": 400,
+      "y": 436
+    },
+    "file": "41.jpg",
+    "hit": false
+  },
+  {
+    "map": "black_market_entrance",
+    "to": "shopping_street_south",
+    "dir": "east",
+    "spawn": {
+      "x": 1105,
+      "y": 349,
+      "facing": "left"
+    },
+    "boxes": [
+      [
+        633.2865905761719,
+        253,
+        158.71340942382812,
+        24
+      ],
+      [
+        120.64320373535156,
+        97,
+        116.71359252929688,
+        24
+      ]
+    ],
+    "pos": {
+      "x": 665,
+      "y": 225
+    },
+    "file": "42.jpg",
+    "hit": false
+  },
+  {
+    "map": "black_market_entrance",
+    "to": "shop_black_market",
+    "dir": "up",
+    "spawn": {
+      "x": 618,
+      "y": 319,
+      "facing": "down"
+    },
+    "boxes": [
+      [
+        342.64320373535156,
+        127,
+        116.71359252929688,
+        24
+      ]
+    ],
+    "pos": {
+      "x": 400,
+      "y": 225
+    },
+    "file": "43.jpg",
+    "hit": false
+  },
+  {
+    "map": "residential_street",
+    "to": "shopping_street_south",
+    "dir": "west",
+    "spawn": {
+      "x": 108,
+      "y": 349,
+      "facing": "right"
+    },
+    "boxes": [
+      [
+        8,
+        253,
+        158.71340942382812,
+        24
+      ],
+      [
+        631.4110946655273,
+        73,
+        63.17781066894531,
+        24
+      ]
+    ],
+    "pos": {
+      "x": 108,
+      "y": 225
+    },
+    "file": "44.jpg",
+    "hit": false
+  },
+  {
+    "map": "residential_street",
+    "to": "house_1",
+    "dir": "up",
+    "spawn": {
+      "x": 663,
+      "y": 302,
+      "facing": "down"
+    },
+    "boxes": [
+      [
+        368.41109466552734,
+        120,
+        63.17781066894531,
+        24
+      ]
+    ],
+    "pos": {
+      "x": 400,
+      "y": 225
+    },
+    "file": "45.jpg",
+    "hit": false
+  },
+  {
+    "map": "shrine_south_gate",
+    "to": "shinjuku_center_plaza",
+    "dir": "south",
+    "spawn": {
+      "x": 626,
+      "y": 590,
+      "facing": "up"
+    },
+    "boxes": [
+      [
+        334.6432342529297,
+        399,
+        130.71353149414062,
+        24
+      ]
+    ],
+    "pos": {
+      "x": 400,
+      "y": 342
+    },
+    "file": "46.jpg",
+    "hit": false
+  },
+  {
+    "map": "shrine_south_gate",
+    "to": "biodome_gate",
+    "dir": "east",
+    "gate": "metPriest",
+    "spawn": {
+      "x": 1025,
+      "y": 395,
+      "facing": "left"
+    },
+    "boxes": [
+      [
+        586.6433563232422,
+        115,
+        186.71328735351562,
+        24
+      ]
+    ],
+    "pos": {
+      "x": 585,
+      "y": 225
+    },
+    "file": "47.jpg",
+    "hit": false
+  },
+  {
+    "map": "shrine_south_gate",
+    "to": "shrine_inner",
+    "dir": "north",
+    "spawn": {
+      "x": 620,
+      "y": 174,
+      "facing": "down"
+    },
+    "boxes": [
+      [
+        316.6432342529297,
+        63,
+        130.71353149414062,
+        24
+      ]
+    ],
+    "pos": {
+      "x": 400,
+      "y": 174
+    },
+    "file": "48.jpg",
+    "hit": false
+  },
+  {
+    "map": "tokyo_gov_approach",
+    "to": "shinjuku_center_plaza",
+    "dir": "west",
+    "spawn": {
+      "x": 108,
+      "y": 301,
+      "facing": "right"
+    },
+    "boxes": [
+      [
+        8,
+        255,
+        130.71353149414062,
+        24
+      ],
+      [
+        573.5132217407227,
+        9,
+        124.97355651855469,
+        24
+      ]
+    ],
+    "pos": {
+      "x": 108,
+      "y": 225
+    },
+    "file": "49.jpg",
+    "hit": false
+  },
+  {
+    "map": "tokyo_gov_approach",
+    "to": "tokyo_gov_floor2",
+    "dir": "north",
+    "gate": "archonDefeated",
+    "spawn": {
+      "x": 639,
+      "y": 217,
+      "facing": "down"
+    },
+    "boxes": [
+      [
+        334.51322174072266,
+        85,
+        124.97355651855469,
+        24
+      ]
+    ],
+    "pos": {
+      "x": 400,
+      "y": 217
+    },
+    "file": "50.jpg",
+    "hit": false
+  },
+  {
+    "map": "biodome_gate",
+    "to": "shrine_south_gate",
+    "dir": "west",
+    "spawn": {
+      "x": 111,
+      "y": 400,
+      "facing": "right"
+    },
+    "boxes": [
+      [
+        8,
+        253,
+        144.71347045898438,
+        24
+      ]
+    ],
+    "pos": {
+      "x": 111,
+      "y": 225
+    },
+    "file": "51.jpg",
+    "hit": false
+  }
+]

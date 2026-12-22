@@ -1,7 +1,7 @@
 {
-  "status": "prepared_only_no_gif_generated",
-  "method": "Requested GPT Image 2.6 image-to-GIF generation, not static format conversion",
-  "generation_access": "unverified; current image_gen tool has no GIF output/model parameter",
+  "status": "kaito_field_prototype_8_of_157",
+  "method": "Built-in image generation with Kaito references, then local GIF encoding and RGBA strip extraction. No paid API execution.",
+  "generation_access": "Direct GIF API not used. Original generated sheets retained in assets/characters/source/kaito-front.",
   "scope": "All 19 existing humanoid field sprite identities plus the non-hostile patrol drone. Hostile/boss map entries and environmental props inventoried separately, not silently counted as ordinary NPCs.",
   "quality_gate": [
     "Generate and inspect Kaito down-facing idle and walking prototypes before batch generation",
@@ -159,7 +159,8 @@
           "status": "not_generated",
           "prompt": "Animate the supplied existing game character using image-to-GIF generation. Preserve this exact character identity, costume, palette, proportions and up-facing orientation. One seamless in-place walking cycle, alternating full-body weight and feet, no translation. Fixed camera, fixed scale, stable foot anchor and framing. No camera motion, no added scenery, no text, no morphing, no change of clothing. Keep the character body fully opaque; isolate the outside silhouette cleanly. Seamless loop. Do not fade body pixels to create transparency."
         }
-      ]
+      ],
+      "assignment": "Existing field art retained. GIF work pending."
     },
     {
       "id": "banker",
@@ -295,7 +296,8 @@
           "status": "not_generated",
           "prompt": "Animate the supplied existing game character using image-to-GIF generation. Preserve this exact character identity, costume, palette, proportions and up-facing orientation. One seamless in-place walking cycle, alternating full-body weight and feet, no translation. Fixed camera, fixed scale, stable foot anchor and framing. No camera motion, no added scenery, no text, no morphing, no change of clothing. Keep the character body fully opaque; isolate the outside silhouette cleanly. Seamless loop. Do not fade body pixels to create transparency."
         }
-      ]
+      ],
+      "assignment": "Existing field art retained. GIF work pending."
     },
     {
       "id": "citizen",
@@ -431,7 +433,8 @@
           "status": "not_generated",
           "prompt": "Animate the supplied existing game character using image-to-GIF generation. Preserve this exact character identity, costume, palette, proportions and up-facing orientation. One seamless in-place walking cycle, alternating full-body weight and feet, no translation. Fixed camera, fixed scale, stable foot anchor and framing. No camera motion, no added scenery, no text, no morphing, no change of clothing. Keep the character body fully opaque; isolate the outside silhouette cleanly. Seamless loop. Do not fade body pixels to create transparency."
         }
-      ]
+      ],
+      "assignment": "Existing field art retained. GIF work pending."
     },
     {
       "id": "dark_merchant",
@@ -567,7 +570,8 @@
           "status": "not_generated",
           "prompt": "Animate the supplied existing game character using image-to-GIF generation. Preserve this exact character identity, costume, palette, proportions and up-facing orientation. One seamless in-place walking cycle, alternating full-body weight and feet, no translation. Fixed camera, fixed scale, stable foot anchor and framing. No camera motion, no added scenery, no text, no morphing, no change of clothing. Keep the character body fully opaque; isolate the outside silhouette cleanly. Seamless loop. Do not fade body pixels to create transparency."
         }
-      ]
+      ],
+      "assignment": "Existing field art retained. GIF work pending."
     },
     {
       "id": "guildmaster",
@@ -703,7 +707,8 @@
           "status": "not_generated",
           "prompt": "Animate the supplied existing game character using image-to-GIF generation. Preserve this exact character identity, costume, palette, proportions and up-facing orientation. One seamless in-place walking cycle, alternating full-body weight and feet, no translation. Fixed camera, fixed scale, stable foot anchor and framing. No camera motion, no added scenery, no text, no morphing, no change of clothing. Keep the character body fully opaque; isolate the outside silhouette cleanly. Seamless loop. Do not fade body pixels to create transparency."
         }
-      ]
+      ],
+      "assignment": "Existing field art retained. GIF work pending."
     },
     {
       "id": "innkeeper",
@@ -839,7 +844,8 @@
           "status": "not_generated",
           "prompt": "Animate the supplied existing game character using image-to-GIF generation. Preserve this exact character identity, costume, palette, proportions and up-facing orientation. One seamless in-place walking cycle, alternating full-body weight and feet, no translation. Fixed camera, fixed scale, stable foot anchor and framing. No camera motion, no added scenery, no text, no morphing, no change of clothing. Keep the character body fully opaque; isolate the outside silhouette cleanly. Seamless loop. Do not fade body pixels to create transparency."
         }
-      ]
+      ],
+      "assignment": "Existing field art retained. GIF work pending."
     },
     {
       "id": "kaito",
@@ -867,8 +873,15 @@
           ],
           "target_frames": 8,
           "target_loop": true,
-          "status": "not_generated",
-          "prompt": "Animate the supplied existing game character using image-to-GIF generation. Preserve this exact character identity, costume, palette, proportions and down-facing orientation. Subtle breathing and one natural blink; feet stay planted. Fixed camera, fixed scale, stable foot anchor and framing. No camera motion, no added scenery, no text, no morphing, no change of clothing. Keep the character body fully opaque; isolate the outside silhouette cleanly. Seamless loop. Do not fade body pixels to create transparency."
+          "status": "prototype_in_game",
+          "prompt": "Animate the supplied existing game character using image-to-GIF generation. Preserve this exact character identity, costume, palette, proportions and down-facing orientation. Subtle breathing and one natural blink; feet stay planted. Fixed camera, fixed scale, stable foot anchor and framing. No camera motion, no added scenery, no text, no morphing, no change of clothing. Keep the character body fully opaque; isolate the outside silhouette cleanly. Seamless loop. Do not fade body pixels to create transparency.",
+          "sourceSheets": [
+            "idle.png"
+          ],
+          "gif": "assets/characters/animations/kaito_down_idle.gif",
+          "atlas": "assets/characters/animations/kaito_down_idle.png",
+          "verification": "Decoded 8 frames, loop 0, anchor y84, binary alpha. Chromium observed all 8 frame indices in game.",
+          "assignment": "playerSprite / down / idle"
         },
         {
           "id": "kaito_down_walk",
@@ -882,8 +895,15 @@
           ],
           "target_frames": 8,
           "target_loop": true,
-          "status": "not_generated",
-          "prompt": "Animate the supplied existing game character using image-to-GIF generation. Preserve this exact character identity, costume, palette, proportions and down-facing orientation. One seamless in-place walking cycle, alternating full-body weight and feet, no translation. Fixed camera, fixed scale, stable foot anchor and framing. No camera motion, no added scenery, no text, no morphing, no change of clothing. Keep the character body fully opaque; isolate the outside silhouette cleanly. Seamless loop. Do not fade body pixels to create transparency."
+          "status": "prototype_in_game",
+          "prompt": "Animate the supplied existing game character using image-to-GIF generation. Preserve this exact character identity, costume, palette, proportions and down-facing orientation. One seamless in-place walking cycle, alternating full-body weight and feet, no translation. Fixed camera, fixed scale, stable foot anchor and framing. No camera motion, no added scenery, no text, no morphing, no change of clothing. Keep the character body fully opaque; isolate the outside silhouette cleanly. Seamless loop. Do not fade body pixels to create transparency.",
+          "sourceSheets": [
+            "walk.png"
+          ],
+          "gif": "assets/characters/animations/kaito_down_walk.gif",
+          "atlas": "assets/characters/animations/kaito_down_walk.png",
+          "verification": "Decoded 8 frames, loop 0, anchor y84, binary alpha. Chromium observed all 8 frame indices in game.",
+          "assignment": "playerSprite / down / walk"
         },
         {
           "id": "kaito_left_idle",
@@ -897,8 +917,15 @@
           ],
           "target_frames": 8,
           "target_loop": true,
-          "status": "not_generated",
-          "prompt": "Animate the supplied existing game character using image-to-GIF generation. Preserve this exact character identity, costume, palette, proportions and left-facing orientation. Subtle breathing and one natural blink; feet stay planted. Fixed camera, fixed scale, stable foot anchor and framing. No camera motion, no added scenery, no text, no morphing, no change of clothing. Keep the character body fully opaque; isolate the outside silhouette cleanly. Seamless loop. Do not fade body pixels to create transparency."
+          "status": "prototype_in_game",
+          "prompt": "Animate the supplied existing game character using image-to-GIF generation. Preserve this exact character identity, costume, palette, proportions and left-facing orientation. Subtle breathing and one natural blink; feet stay planted. Fixed camera, fixed scale, stable foot anchor and framing. No camera motion, no added scenery, no text, no morphing, no change of clothing. Keep the character body fully opaque; isolate the outside silhouette cleanly. Seamless loop. Do not fade body pixels to create transparency.",
+          "sourceSheets": [
+            "side.png"
+          ],
+          "gif": "assets/characters/animations/kaito_left_idle.gif",
+          "atlas": "assets/characters/animations/kaito_left_idle.png",
+          "verification": "Decoded 8 frames, loop 0, anchor y84, binary alpha. Chromium observed all 8 frame indices in game.",
+          "assignment": "playerSprite / left / idle"
         },
         {
           "id": "kaito_left_walk",
@@ -912,8 +939,15 @@
           ],
           "target_frames": 8,
           "target_loop": true,
-          "status": "not_generated",
-          "prompt": "Animate the supplied existing game character using image-to-GIF generation. Preserve this exact character identity, costume, palette, proportions and left-facing orientation. One seamless in-place walking cycle, alternating full-body weight and feet, no translation. Fixed camera, fixed scale, stable foot anchor and framing. No camera motion, no added scenery, no text, no morphing, no change of clothing. Keep the character body fully opaque; isolate the outside silhouette cleanly. Seamless loop. Do not fade body pixels to create transparency."
+          "status": "prototype_in_game",
+          "prompt": "Animate the supplied existing game character using image-to-GIF generation. Preserve this exact character identity, costume, palette, proportions and left-facing orientation. One seamless in-place walking cycle, alternating full-body weight and feet, no translation. Fixed camera, fixed scale, stable foot anchor and framing. No camera motion, no added scenery, no text, no morphing, no change of clothing. Keep the character body fully opaque; isolate the outside silhouette cleanly. Seamless loop. Do not fade body pixels to create transparency.",
+          "sourceSheets": [
+            "side.png"
+          ],
+          "gif": "assets/characters/animations/kaito_left_walk.gif",
+          "atlas": "assets/characters/animations/kaito_left_walk.png",
+          "verification": "Decoded 8 frames, loop 0, anchor y84, binary alpha. Chromium observed all 8 frame indices in game.",
+          "assignment": "playerSprite / left / walk"
         },
         {
           "id": "kaito_right_idle",
@@ -927,8 +961,15 @@
           ],
           "target_frames": 8,
           "target_loop": true,
-          "status": "not_generated",
-          "prompt": "Animate the supplied existing game character using image-to-GIF generation. Preserve this exact character identity, costume, palette, proportions and right-facing orientation. Subtle breathing and one natural blink; feet stay planted. Fixed camera, fixed scale, stable foot anchor and framing. No camera motion, no added scenery, no text, no morphing, no change of clothing. Keep the character body fully opaque; isolate the outside silhouette cleanly. Seamless loop. Do not fade body pixels to create transparency."
+          "status": "prototype_in_game",
+          "prompt": "Animate the supplied existing game character using image-to-GIF generation. Preserve this exact character identity, costume, palette, proportions and right-facing orientation. Subtle breathing and one natural blink; feet stay planted. Fixed camera, fixed scale, stable foot anchor and framing. No camera motion, no added scenery, no text, no morphing, no change of clothing. Keep the character body fully opaque; isolate the outside silhouette cleanly. Seamless loop. Do not fade body pixels to create transparency.",
+          "sourceSheets": [
+            "side.png"
+          ],
+          "gif": "assets/characters/animations/kaito_right_idle.gif",
+          "atlas": "assets/characters/animations/kaito_right_idle.png",
+          "verification": "Decoded 8 frames, loop 0, anchor y84, binary alpha. Chromium observed all 8 frame indices in game.",
+          "assignment": "playerSprite / right / idle"
         },
         {
           "id": "kaito_right_walk",
@@ -942,8 +983,15 @@
           ],
           "target_frames": 8,
           "target_loop": true,
-          "status": "not_generated",
-          "prompt": "Animate the supplied existing game character using image-to-GIF generation. Preserve this exact character identity, costume, palette, proportions and right-facing orientation. One seamless in-place walking cycle, alternating full-body weight and feet, no translation. Fixed camera, fixed scale, stable foot anchor and framing. No camera motion, no added scenery, no text, no morphing, no change of clothing. Keep the character body fully opaque; isolate the outside silhouette cleanly. Seamless loop. Do not fade body pixels to create transparency."
+          "status": "prototype_in_game",
+          "prompt": "Animate the supplied existing game character using image-to-GIF generation. Preserve this exact character identity, costume, palette, proportions and right-facing orientation. One seamless in-place walking cycle, alternating full-body weight and feet, no translation. Fixed camera, fixed scale, stable foot anchor and framing. No camera motion, no added scenery, no text, no morphing, no change of clothing. Keep the character body fully opaque; isolate the outside silhouette cleanly. Seamless loop. Do not fade body pixels to create transparency.",
+          "sourceSheets": [
+            "side.png"
+          ],
+          "gif": "assets/characters/animations/kaito_right_walk.gif",
+          "atlas": "assets/characters/animations/kaito_right_walk.png",
+          "verification": "Decoded 8 frames, loop 0, anchor y84, binary alpha. Chromium observed all 8 frame indices in game.",
+          "assignment": "playerSprite / right / walk"
         },
         {
           "id": "kaito_up_idle",
@@ -957,8 +1005,15 @@
           ],
           "target_frames": 8,
           "target_loop": true,
-          "status": "not_generated",
-          "prompt": "Animate the supplied existing game character using image-to-GIF generation. Preserve this exact character identity, costume, palette, proportions and up-facing orientation. Subtle breathing and one natural blink; feet stay planted. Fixed camera, fixed scale, stable foot anchor and framing. No camera motion, no added scenery, no text, no morphing, no change of clothing. Keep the character body fully opaque; isolate the outside silhouette cleanly. Seamless loop. Do not fade body pixels to create transparency."
+          "status": "prototype_in_game",
+          "prompt": "Animate the supplied existing game character using image-to-GIF generation. Preserve this exact character identity, costume, palette, proportions and up-facing orientation. Subtle breathing and one natural blink; feet stay planted. Fixed camera, fixed scale, stable foot anchor and framing. No camera motion, no added scenery, no text, no morphing, no change of clothing. Keep the character body fully opaque; isolate the outside silhouette cleanly. Seamless loop. Do not fade body pixels to create transparency.",
+          "sourceSheets": [
+            "back.png"
+          ],
+          "gif": "assets/characters/animations/kaito_up_idle.gif",
+          "atlas": "assets/characters/animations/kaito_up_idle.png",
+          "verification": "Decoded 8 frames, loop 0, anchor y84, binary alpha. Chromium observed all 8 frame indices in game.",
+          "assignment": "playerSprite / up / idle"
         },
         {
           "id": "kaito_up_walk",
@@ -972,8 +1027,15 @@
           ],
           "target_frames": 8,
           "target_loop": true,
-          "status": "not_generated",
-          "prompt": "Animate the supplied existing game character using image-to-GIF generation. Preserve this exact character identity, costume, palette, proportions and up-facing orientation. One seamless in-place walking cycle, alternating full-body weight and feet, no translation. Fixed camera, fixed scale, stable foot anchor and framing. No camera motion, no added scenery, no text, no morphing, no change of clothing. Keep the character body fully opaque; isolate the outside silhouette cleanly. Seamless loop. Do not fade body pixels to create transparency."
+          "status": "prototype_in_game",
+          "prompt": "Animate the supplied existing game character using image-to-GIF generation. Preserve this exact character identity, costume, palette, proportions and up-facing orientation. One seamless in-place walking cycle, alternating full-body weight and feet, no translation. Fixed camera, fixed scale, stable foot anchor and framing. No camera motion, no added scenery, no text, no morphing, no change of clothing. Keep the character body fully opaque; isolate the outside silhouette cleanly. Seamless loop. Do not fade body pixels to create transparency.",
+          "sourceSheets": [
+            "back.png"
+          ],
+          "gif": "assets/characters/animations/kaito_up_walk.gif",
+          "atlas": "assets/characters/animations/kaito_up_walk.png",
+          "verification": "Decoded 8 frames, loop 0, anchor y84, binary alpha. Chromium observed all 8 frame indices in game.",
+          "assignment": "playerSprite / up / walk"
         }
       ]
     },
@@ -1111,7 +1173,8 @@
           "status": "not_generated",
           "prompt": "Animate the supplied existing game character using image-to-GIF generation. Preserve this exact character identity, costume, palette, proportions and up-facing orientation. One seamless in-place walking cycle, alternating full-body weight and feet, no translation. Fixed camera, fixed scale, stable foot anchor and framing. No camera motion, no added scenery, no text, no morphing, no change of clothing. Keep the character body fully opaque; isolate the outside silhouette cleanly. Seamless loop. Do not fade body pixels to create transparency."
         }
-      ]
+      ],
+      "assignment": "Existing field art retained. GIF work pending."
     },
     {
       "id": "merchant_item",
@@ -1247,7 +1310,8 @@
           "status": "not_generated",
           "prompt": "Animate the supplied existing game character using image-to-GIF generation. Preserve this exact character identity, costume, palette, proportions and up-facing orientation. One seamless in-place walking cycle, alternating full-body weight and feet, no translation. Fixed camera, fixed scale, stable foot anchor and framing. No camera motion, no added scenery, no text, no morphing, no change of clothing. Keep the character body fully opaque; isolate the outside silhouette cleanly. Seamless loop. Do not fade body pixels to create transparency."
         }
-      ]
+      ],
+      "assignment": "Existing field art retained. GIF work pending."
     },
     {
       "id": "merchant_magic",
@@ -1383,7 +1447,8 @@
           "status": "not_generated",
           "prompt": "Animate the supplied existing game character using image-to-GIF generation. Preserve this exact character identity, costume, palette, proportions and up-facing orientation. One seamless in-place walking cycle, alternating full-body weight and feet, no translation. Fixed camera, fixed scale, stable foot anchor and framing. No camera motion, no added scenery, no text, no morphing, no change of clothing. Keep the character body fully opaque; isolate the outside silhouette cleanly. Seamless loop. Do not fade body pixels to create transparency."
         }
-      ]
+      ],
+      "assignment": "Existing field art retained. GIF work pending."
     },
     {
       "id": "merchant_weapon",
@@ -1519,7 +1584,8 @@
           "status": "not_generated",
           "prompt": "Animate the supplied existing game character using image-to-GIF generation. Preserve this exact character identity, costume, palette, proportions and up-facing orientation. One seamless in-place walking cycle, alternating full-body weight and feet, no translation. Fixed camera, fixed scale, stable foot anchor and framing. No camera motion, no added scenery, no text, no morphing, no change of clothing. Keep the character body fully opaque; isolate the outside silhouette cleanly. Seamless loop. Do not fade body pixels to create transparency."
         }
-      ]
+      ],
+      "assignment": "Existing field art retained. GIF work pending."
     },
     {
       "id": "npc_citizen_female",
@@ -1655,7 +1721,8 @@
           "status": "not_generated",
           "prompt": "Animate the supplied existing game character using image-to-GIF generation. Preserve this exact character identity, costume, palette, proportions and up-facing orientation. One seamless in-place walking cycle, alternating full-body weight and feet, no translation. Fixed camera, fixed scale, stable foot anchor and framing. No camera motion, no added scenery, no text, no morphing, no change of clothing. Keep the character body fully opaque; isolate the outside silhouette cleanly. Seamless loop. Do not fade body pixels to create transparency."
         }
-      ]
+      ],
+      "assignment": "Existing field art retained. GIF work pending."
     },
     {
       "id": "npc_citizen_male",
@@ -1791,7 +1858,8 @@
           "status": "not_generated",
           "prompt": "Animate the supplied existing game character using image-to-GIF generation. Preserve this exact character identity, costume, palette, proportions and up-facing orientation. One seamless in-place walking cycle, alternating full-body weight and feet, no translation. Fixed camera, fixed scale, stable foot anchor and framing. No camera motion, no added scenery, no text, no morphing, no change of clothing. Keep the character body fully opaque; isolate the outside silhouette cleanly. Seamless loop. Do not fade body pixels to create transparency."
         }
-      ]
+      ],
+      "assignment": "Existing field art retained. GIF work pending."
     },
     {
       "id": "npc_elder",
@@ -1927,7 +1995,8 @@
           "status": "not_generated",
           "prompt": "Animate the supplied existing game character using image-to-GIF generation. Preserve this exact character identity, costume, palette, proportions and up-facing orientation. One seamless in-place walking cycle, alternating full-body weight and feet, no translation. Fixed camera, fixed scale, stable foot anchor and framing. No camera motion, no added scenery, no text, no morphing, no change of clothing. Keep the character body fully opaque; isolate the outside silhouette cleanly. Seamless loop. Do not fade body pixels to create transparency."
         }
-      ]
+      ],
+      "assignment": "Existing field art retained. GIF work pending."
     },
     {
       "id": "npc_priest",
@@ -2063,7 +2132,8 @@
           "status": "not_generated",
           "prompt": "Animate the supplied existing game character using image-to-GIF generation. Preserve this exact character identity, costume, palette, proportions and up-facing orientation. One seamless in-place walking cycle, alternating full-body weight and feet, no translation. Fixed camera, fixed scale, stable foot anchor and framing. No camera motion, no added scenery, no text, no morphing, no change of clothing. Keep the character body fully opaque; isolate the outside silhouette cleanly. Seamless loop. Do not fade body pixels to create transparency."
         }
-      ]
+      ],
+      "assignment": "Existing field art retained. GIF work pending."
     },
     {
       "id": "npc_resident",
@@ -2199,7 +2269,8 @@
           "status": "not_generated",
           "prompt": "Animate the supplied existing game character using image-to-GIF generation. Preserve this exact character identity, costume, palette, proportions and up-facing orientation. One seamless in-place walking cycle, alternating full-body weight and feet, no translation. Fixed camera, fixed scale, stable foot anchor and framing. No camera motion, no added scenery, no text, no morphing, no change of clothing. Keep the character body fully opaque; isolate the outside silhouette cleanly. Seamless loop. Do not fade body pixels to create transparency."
         }
-      ]
+      ],
+      "assignment": "Existing field art retained. GIF work pending."
     },
     {
       "id": "npc_worker",
@@ -2335,7 +2406,8 @@
           "status": "not_generated",
           "prompt": "Animate the supplied existing game character using image-to-GIF generation. Preserve this exact character identity, costume, palette, proportions and up-facing orientation. One seamless in-place walking cycle, alternating full-body weight and feet, no translation. Fixed camera, fixed scale, stable foot anchor and framing. No camera motion, no added scenery, no text, no morphing, no change of clothing. Keep the character body fully opaque; isolate the outside silhouette cleanly. Seamless loop. Do not fade body pixels to create transparency."
         }
-      ]
+      ],
+      "assignment": "Existing field art retained. GIF work pending."
     },
     {
       "id": "riku",
@@ -2471,7 +2543,8 @@
           "status": "not_generated",
           "prompt": "Animate the supplied existing game character using image-to-GIF generation. Preserve this exact character identity, costume, palette, proportions and up-facing orientation. One seamless in-place walking cycle, alternating full-body weight and feet, no translation. Fixed camera, fixed scale, stable foot anchor and framing. No camera motion, no added scenery, no text, no morphing, no change of clothing. Keep the character body fully opaque; isolate the outside silhouette cleanly. Seamless loop. Do not fade body pixels to create transparency."
         }
-      ]
+      ],
+      "assignment": "Existing field art retained. GIF work pending."
     },
     {
       "id": "yami",
@@ -2607,7 +2680,8 @@
           "status": "not_generated",
           "prompt": "Animate the supplied existing game character using image-to-GIF generation. Preserve this exact character identity, costume, palette, proportions and up-facing orientation. One seamless in-place walking cycle, alternating full-body weight and feet, no translation. Fixed camera, fixed scale, stable foot anchor and framing. No camera motion, no added scenery, no text, no morphing, no change of clothing. Keep the character body fully opaque; isolate the outside silhouette cleanly. Seamless loop. Do not fade body pixels to create transparency."
         }
-      ]
+      ],
+      "assignment": "Existing field art retained. GIF work pending."
     },
     {
       "id": "patrol_drone",
@@ -2654,7 +2728,8 @@
           "target_frames": 8,
           "prompt": "Animate the supplied patrol drone as a seamless GIF loop. Preserve exact design and palette. up orientation, subtle hovering for roam; no camera movement or translation, fixed anchor, no added scenery, body fully opaque, clean isolated outer silhouette."
         }
-      ]
+      ],
+      "assignment": "Existing field art retained. GIF work pending."
     }
   ],
   "actor_count": 20,

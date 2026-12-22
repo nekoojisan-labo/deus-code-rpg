@@ -2028,7 +2028,8 @@ class MapSystem {
                     ...exit,
                     ...rect,
                     to: exit.to || '',
-                    direction: exit.direction || '',
+                    // 店舗エディタが省略した南口の向きは元のマップ定義から引き継ぐ。
+                    direction: exit.direction || map.exits?.find(e => e.to === exit.to)?.direction || '',
                     spawnX: Number.isFinite(spawnX) ? Math.round(spawnX) : undefined,
                     spawnY: Number.isFinite(spawnY) ? Math.round(spawnY) : undefined
                 };
@@ -3059,8 +3060,38 @@ class MapSystem {
         return { sx: col * ws.frameWidth, sy: row * ws.frameHeight, sw: ws.frameWidth, sh: ws.frameHeight };
     }
 
-    // 歩行中=歩行シート(animTime) / 停止中=待機シート(実時間+位相)。寸法・足元は同じなので切替で跳ねない。
+    // 同じ歩行画像をキーにして、登録した向きだけGIF由来の短いPNG列で上書き。
+    // 未登録・読込中・壊れた列は従来の歩行/待機シートを使う。
+    registerFieldClips(walkImage, actor, facing, timing) {
+        if (!this.fieldClips) this.fieldClips = new WeakMap();
+        const directions = this.fieldClips.get(walkImage) || {};
+        const clips = {};
+        for (const motion of ['walk', 'idle']) {
+            const delays = timing[motion];
+            if (!Array.isArray(delays) || !delays.length || delays.length > 16 ||
+                !delays.every(ms => Number.isFinite(ms) && ms > 0)) continue;
+            let cycle = 0;
+            const ends = delays.map(ms => (cycle += ms));
+            const image = new Image();
+            image.decoding = 'async';
+            image.src = `assets/characters/animations/${actor}_${facing}_${motion}.png`;
+            clips[motion] = {image, ends, cycle};
+        }
+        directions[facing] = clips;
+        this.fieldClips.set(walkImage, directions);
+    }
+
     selectCharacterFrame(walkImage, idleImage, facing, isMoving, animTimeMs, clockMs, phaseMs = 0) {
+        const clip = this.fieldClips?.get(walkImage)?.[facing]?.[isMoving ? 'walk' : 'idle'];
+        if (clip && clip.image.complete) {
+            const {frameWidth: sw, frameHeight: sh} = this.walkSprite;
+            const {image, ends, cycle} = clip;
+            if (image.naturalWidth === sw * ends.length && image.naturalHeight === sh) {
+                const t = (isMoving ? animTimeMs : clockMs + phaseMs) % cycle;
+                const col = ends.findIndex(end => t < end);
+                return {image, idle: !isMoving, sx: col * sw, sy: 0, sw, sh};
+            }
+        }
         if (!isMoving && this.isUsableIdleSheet(idleImage, walkImage)) {
             return Object.assign({ image: idleImage, idle: true }, this.computeIdleFrame(facing, clockMs, phaseMs));
         }
@@ -3882,6 +3913,20 @@ class MapSystem {
             } else {
                 ctx.drawImage(sprite, dx, dy, w, h);
             }
+            if (object.closed) {
+                // 闇市の閉じた門は、入れる店と同じ紫の素材。遮断帯を付けて区別する。
+                ctx.save();
+                const left = dx + Math.round(w * .16);
+                const top = dy + Math.round(h * .58);
+                const length = Math.round(w * .68);
+                ctx.fillStyle = '#201d24';
+                ctx.fillRect(left, top, length, 12);
+                ctx.fillStyle = '#ffc250';
+                for (let x = left + 2; x + 9 <= left + length; x += 13) {
+                    for (let i = 0; i < 8; i++) ctx.fillRect(x + 4 - (i >> 1), top + 2 + i, 5, 1);
+                }
+                ctx.restore();
+            }
             ctx.imageSmoothingEnabled = smoothing;
             return;
         }
@@ -4027,15 +4072,21 @@ class MapSystem {
     }
 
     // Render after world entities so foreground art cannot hide navigation hints.
-    drawExitGuides(ctx, canvas) {
+    drawExitGuides(ctx, canvas, player = null) {
         const map = this.maps[this.currentMap];
         if (!map) return;
         const arrows = { north: '↑', south: '↓', east: '→', west: '←' };
         ctx.save();
         ctx.globalAlpha = 1;
-        ctx.font = 'bold 12px sans-serif';
+        ctx.font = 'bold 14px sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
+        const occupied = [];
+        for (const actor of [player, ...(map.npcs || [])]) {
+            if (!actor || (actor !== player && this.isNPCHidden(actor, window.storyFlags))) continue;
+            const {x,y} = this.worldToScreenPoint(actor.x, actor.y);
+            occupied.push({left:x-25, right:x+30, top:y-64, bottom:y+9});
+        }
         for (const exit of (map.exits || [])) {
             const target = this.maps[this.normalizeMapId(exit.to)];
             if (!target || this.evalExitGate(exit)) continue;
@@ -4052,15 +4103,25 @@ class MapSystem {
             const arrowDir = (exit.autoEnter && facingEdge) || exit.direction;
             const label = (arrows[arrowDir] || '◇') + ' ' + (target.name || exit.to);
             const width = Math.min(canvas.width - 16, ctx.measureText(label).width + 18);
-            const x = Math.max(width / 2 + 8, Math.min(canvas.width - width / 2 - 8, p.x));
+            const half = width / 2;
+            const x = Math.max(half + 8, Math.min(canvas.width - half - 8, p.x));
             const y = Math.max(16, Math.min(canvas.height - 16, p.y));
+            // 優先位置は扉の上。北端の階段では左右に逃がし、頭や足元を隠さない。
+            const above = arrowDir !== 'south' && !exit.guideDy ? y - 46 : y;
+            const candidates = [[x,above],[x,y],[x,y-72],[x,y+40],
+                [x+half+35,y],[x-half-35,y],[x,y+72],[x,y-100]];
+            const [cx,cy] = candidates.find(([a,b]) =>
+                a-half >= 7 && a+half <= canvas.width-7 && b >= 16 && b <= canvas.height-16 &&
+                !occupied.some(r => a+half > r.left && a-half < r.right && b+13 > r.top && b-13 < r.bottom)
+            ) || [x,y];
+            occupied.push({left:cx-half-4,right:cx+half+4,top:cy-13,bottom:cy+13});
             ctx.fillStyle = 'rgba(4,12,24,0.90)';
-            ctx.fillRect(x - width / 2, y - 11, width, 22);
+            ctx.fillRect(cx - half, cy - 12, width, 24);
             ctx.strokeStyle = '#83e7ff';
             ctx.lineWidth = 1;
-            ctx.strokeRect(x - width / 2, y - 11, width, 22);
+            ctx.strokeRect(cx - half, cy - 12, width, 24);
             ctx.fillStyle = '#ecfbff';
-            ctx.fillText(label, x, y, width - 12);
+            ctx.fillText(label, cx, cy, width - 12);
         }
         ctx.restore();
     }

@@ -421,6 +421,24 @@
             transform: translate(-50%, 0);
         }
 
+        /* 到着時はプレイヤーがいる側を空け、目的表示を地名の下に重ねない。 */
+        .game-viewport:has(.location-banner.show) .objective-banner,
+        .battle-active .location-banner {
+            visibility: hidden;
+        }
+        .location-banner.lower {
+            top: auto;
+            bottom: 10px;
+        }
+        @media (max-width: 600px) {
+            .location-banner {
+                top: 5px;
+                font-size: 11px;
+                letter-spacing: .08em;
+                padding: 4px 10px;
+            }
+        }
+
         .ui-overlay {
             position: absolute;
             bottom: 0;
@@ -555,9 +573,7 @@
             width: 100%;
             height: 100%;
             overflow: hidden;
-            background:
-                linear-gradient(180deg, #07111f 0%, #0a1830 48%, #040811 100%);
-            box-shadow: inset 0 0 52px rgba(0, 0, 0, 0.68);
+            background: radial-gradient(ellipse at 50% 48%, #6087ad, #253b62 50%, #101833);
         }
 
         .battle-bg-image {
@@ -576,13 +592,13 @@
             z-index: 1;
             pointer-events: none;
             background:
-                linear-gradient(180deg, rgba(2, 6, 23, 0.14) 0%, rgba(5, 14, 28, 0.18) 46%, rgba(2, 6, 23, 0.78) 100%),
-                linear-gradient(90deg, rgba(0, 255, 255, 0.12) 0%, transparent 18%, transparent 82%, rgba(59, 130, 246, 0.16) 100%);
+                linear-gradient(180deg, transparent 52%, rgba(2, 6, 23, 0.58) 100%),
+                radial-gradient(ellipse at center, transparent 42%, rgba(4, 10, 33, 0.32));
         }
 
         .enemy-area {
             position: absolute;
-            top: 4%;
+            top: 10%;
             left: 50%;
             width: min(500px, 78%);
             height: 60%;
@@ -606,10 +622,31 @@
         .enemy-stage {
             position: relative;
             width: 100%;
-            height: calc(100% - 46px);
+            height: 94%;
             display: flex;
             align-items: center;
             justify-content: center;
+        }
+
+        .enemy-stage:has(.enemy-plate) {
+            height: calc(100% - 24px);
+        }
+        .enemy-plate {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 3;
+            width: max-content;
+            max-width: 100%;
+            pointer-events: none;
+            color: #eefaff;
+            font-size: clamp(10px, 2.6vw, 12px);
+            text-align: center;
+            line-height: 1.25;
+            padding: 3px 4px;
+            background: rgba(3,10,26,.88);
+            border-radius: 4px;
         }
 
         /* 敵の背後の暗化スポット: どの戦闘背景でも敵の輪郭が立つように
@@ -621,7 +658,7 @@
             z-index: 0;
             pointer-events: none;
             background: radial-gradient(ellipse 58% 54% at 50% 52%,
-                rgba(2, 8, 23, 0.62), rgba(2, 8, 23, 0.28) 55%, transparent 76%);
+                rgba(2, 8, 23, 0.29), rgba(2, 8, 23, 0.10) 55%, transparent 76%);
         }
 
         /* 足元の薄いシアングロー: 接地感＋敵と床の分離 */
@@ -3298,6 +3335,45 @@
             }
         }
 
+        @media (max-width: 800px) and (orientation: portrait) {
+            .battle-active #battlePartyStatus { height: auto; bottom: 0; padding: 4px 4px 6px; }
+            .battle-active .battle-party-card { height: auto; }
+            .battle-active .enemy-area { width: 92%; }
+            .game-container.battle-active .game-message-panel:has(.battle-cmd-grid) {
+                height: clamp(164px, 24dvh, 202px);
+                grid-template-rows: 28px minmax(0, 1fr) auto auto;
+            }
+            .battle-active .game-message-panel.battle-mode .game-msg-body.battle-cmd-grid .command-item {
+                min-height: clamp(26px, 4.6dvh, 40px);
+            }
+        }
+        /* 横持ちでは操作盤を右へ。縦に積むと敵とHP欄に高さが残らない。 */
+        @media (orientation: landscape) and (max-height: 500px) and (pointer: coarse) {
+            .game-container.gameplay-mode.battle-active {
+                display: grid;
+                grid-template-columns: minmax(0, 1fr) max(300px, 40%);
+                grid-template-rows: minmax(0, 1fr) auto;
+            }
+            .game-container.gameplay-mode.battle-active .game-viewport {
+                grid-row: 1 / 3;
+                height: 100%;
+            }
+            .game-container.gameplay-mode.battle-active .game-message-panel {
+                height: 100%;
+                max-height: none;
+                margin: 0;
+                width: 100%;
+            }
+            .battle-active .on-screen-controller { width: 100%; }
+            .battle-active .action-button > div { font-size: 10px !important; white-space: nowrap; }
+            .battle-active .action-button > div > div:nth-child(2) { display: none; }
+            .battle-active .enemy-area { top: 8%; height: 60%; width: 92%; }
+            .battle-active #battlePartyStatus { height: auto; bottom: 0; }
+            .battle-active .battle-party-card { height: auto; }
+            .battle-active .game-message-panel.battle-mode .battle-cmd-grid .command-item {
+                min-height: 30px;
+            }
+        }
         /* タッチ最適化: D-pad/アクションボタンのダブルタップズーム防止 */
         .dpad-button,
         .action-button {
@@ -3658,11 +3734,12 @@
     <script src="se-system.js?v=1"></script>
     <script src="ui-panel.js?v=7"></script>
     <script src="save-system.js?v=2"></script>
-    <script src="battle-system.js?v=93"></script>
+    <script src="battle-system.js?v=94"></script>
     <script src="map-walkability-data.js?v=27"></script>
     <script src="object-catalog.js?v=2"></script>
-    <script src="map-objects-data.js?v=41"></script>
-    <script src="map-system.js?v=117"></script>
+    <script src="map-objects-data.js?v=42"></script>
+    <script src="assets/characters/animations/kaito-timing.js"></script>
+    <script src="map-system.js?v=118"></script>
     <script src="map-system-grid.js"></script>
     <script src="player-grid-movement.js"></script>
     <script src="bgm-system.js?v=36"></script>
@@ -4732,6 +4809,9 @@ function drawWalkChar(ctx, cx, footY, facing, isMoving, t, pal, scale){
 
             try {
                 mapSystem = new MapSystem();
+                for (const [facing, timing] of Object.entries(window.kaitoTiming || {})) {
+                    mapSystem.registerFieldClips(playerSprite, 'kaito', facing, timing);
+                }
                 // 開始位置: 旧 y:380 は南口(北通りへ)の判定まで 7px で、下を 3 フレーム押すだけで出てしまった
                 const initialSpawn = mapSystem.getSpawnPoint({
                     to: mapSystem.currentMap,
@@ -5000,6 +5080,8 @@ function drawWalkChar(ctx, cx, footY, facing, isMoving, t, pal, scale){
             let moved = false;
             let oldX = player.x;
             let oldY = player.y;
+            const wasMoving = player.isMoving;
+            const previousFacing = player.facing;
             let newX = player.x;
             let newY = player.y;
             player.isMoving = false;
@@ -5042,13 +5124,8 @@ function drawWalkChar(ctx, cx, footY, facing, isMoving, t, pal, scale){
                 }
             }
             
-            // 移動した場合
-            if (moved) {
-                player.isMoving = true;
-                mapSystem.advanceAnimTime(player, 'player'); // 歩行コマの時計は実時間基準(NPCと同じ)
-                player.stepCount++;
-                document.getElementById('stepCount').textContent = player.stepCount;
-            }
+            // 斜め入力で壁に沿って進む時、実際に進んだ向きで足を運ぶ。
+            if (moved && player.x === oldX) player.facing = player.y < oldY ? 'up' : 'down';
 
             // マップ遷移チェック: 動けた時に加え、壁やマップ端で止まったまま押している時も見る
             //   （端で止まると判定が走らず、出口の中に立って押し続けても出られなかった）
@@ -5062,6 +5139,7 @@ function drawWalkChar(ctx, cx, footY, facing, isMoving, t, pal, scale){
                         noticeLockedExit(transition);
                         player.x = oldX;
                         player.y = oldY;
+                        moved = false;
                     } else if (transition.nextMap) {
                         runMapTransition(transition);
                     }
@@ -5069,6 +5147,11 @@ function drawWalkChar(ctx, cx, footY, facing, isMoving, t, pal, scale){
             }
 
             if (moved) {
+                player.isMoving = true;
+                mapSystem.advanceAnimTime(player, 'player');
+                if (!wasMoving || previousFacing !== player.facing) player.animTime = 0;
+                player.stepCount++;
+                document.getElementById('stepCount').textContent = player.stepCount;
                 // ランダムエンカウントチェック
                 const area = mapSystem.getCurrentArea();
                 const encounterRate = mapSystem.getEncounterRate();
@@ -5153,6 +5236,8 @@ function drawWalkChar(ctx, cx, footY, facing, isMoving, t, pal, scale){
                 player.y = spawn.y;
                 if (spawn.facing) player.facing = spawn.facing;   // ★来た扉の前で「中を向いて」出る
                 mapSystem.updateCamera(player.x, player.y, canvas);
+                document.getElementById('locationBanner')?.classList.toggle('lower',
+                    mapSystem.worldToScreenPoint(player.x, player.y).y < canvas.height / 2);
                 if (mapSystem.finishArrival) {
                     mapSystem.finishArrival(player.x, player.y, heldMoveKey());
                 } else if (mapSystem.startTransitionCooldown) {
@@ -8224,7 +8309,7 @@ function drawWalkChar(ctx, cx, footY, facing, isMoving, t, pal, scale){
                             mapSystem.drawNPCs(ctx, storyFlags);
                             drawPlayer();
                         }
-                        if (mapSystem.drawExitGuides) mapSystem.drawExitGuides(ctx, canvas);
+                        if (mapSystem.drawExitGuides) mapSystem.drawExitGuides(ctx, canvas, player);
                     } else {
                         drawPlayer();
                     }

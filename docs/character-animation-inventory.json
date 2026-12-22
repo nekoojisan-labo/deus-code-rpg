@@ -1,8 +1,112 @@
 {
-  "generatedAt": "2026-11-12T02:22:45.215Z",
-  "sourceRevision": "1286fb4 with local rendering edits",
+  "generatedAt": "2026-12-22T05:30:52.102Z",
+  "sourceRevision": "b7d79fe + Kaito field prototype",
   "player": {
+    "id": "kaito",
     "name": "カイト",
+    "maps": [
+      "deep_tunnel",
+      "deep_tunnel_2",
+      "shop_weapon",
+      "shop_armor",
+      "shop_item",
+      "shop_magic",
+      "shop_inn",
+      "shop_guild",
+      "shop_bank",
+      "shop_black_market",
+      "house_1",
+      "shrine_inner",
+      "tokyo_gov_floor2",
+      "tokyo_gov_floor3",
+      "deep_tunnel_3",
+      "deep_tunnel_4",
+      "deep_tunnel_boss",
+      "shinjuku_center_plaza",
+      "shinjuku_station_gate",
+      "subway_concourse_a",
+      "shopping_street_north",
+      "shopping_street_south",
+      "black_market_entrance",
+      "residential_street",
+      "shrine_south_gate",
+      "tokyo_gov_approach",
+      "biodome_gate"
+    ],
+    "clips": [
+      {
+        "id": "kaito_down_idle",
+        "direction": "down",
+        "motion": "idle",
+        "gif": "assets/characters/animations/kaito_down_idle.gif",
+        "atlas": "assets/characters/animations/kaito_down_idle.png",
+        "status": "prototype_in_game",
+        "verification": "Decoded 8 frames, loop 0, anchor y84, binary alpha. Chromium observed all 8 frame indices in game."
+      },
+      {
+        "id": "kaito_down_walk",
+        "direction": "down",
+        "motion": "walk",
+        "gif": "assets/characters/animations/kaito_down_walk.gif",
+        "atlas": "assets/characters/animations/kaito_down_walk.png",
+        "status": "prototype_in_game",
+        "verification": "Decoded 8 frames, loop 0, anchor y84, binary alpha. Chromium observed all 8 frame indices in game."
+      },
+      {
+        "id": "kaito_left_idle",
+        "direction": "left",
+        "motion": "idle",
+        "gif": "assets/characters/animations/kaito_left_idle.gif",
+        "atlas": "assets/characters/animations/kaito_left_idle.png",
+        "status": "prototype_in_game",
+        "verification": "Decoded 8 frames, loop 0, anchor y84, binary alpha. Chromium observed all 8 frame indices in game."
+      },
+      {
+        "id": "kaito_left_walk",
+        "direction": "left",
+        "motion": "walk",
+        "gif": "assets/characters/animations/kaito_left_walk.gif",
+        "atlas": "assets/characters/animations/kaito_left_walk.png",
+        "status": "prototype_in_game",
+        "verification": "Decoded 8 frames, loop 0, anchor y84, binary alpha. Chromium observed all 8 frame indices in game."
+      },
+      {
+        "id": "kaito_right_idle",
+        "direction": "right",
+        "motion": "idle",
+        "gif": "assets/characters/animations/kaito_right_idle.gif",
+        "atlas": "assets/characters/animations/kaito_right_idle.png",
+        "status": "prototype_in_game",
+        "verification": "Decoded 8 frames, loop 0, anchor y84, binary alpha. Chromium observed all 8 frame indices in game."
+      },
+      {
+        "id": "kaito_right_walk",
+        "direction": "right",
+        "motion": "walk",
+        "gif": "assets/characters/animations/kaito_right_walk.gif",
+        "atlas": "assets/characters/animations/kaito_right_walk.png",
+        "status": "prototype_in_game",
+        "verification": "Decoded 8 frames, loop 0, anchor y84, binary alpha. Chromium observed all 8 frame indices in game."
+      },
+      {
+        "id": "kaito_up_idle",
+        "direction": "up",
+        "motion": "idle",
+        "gif": "assets/characters/animations/kaito_up_idle.gif",
+        "atlas": "assets/characters/animations/kaito_up_idle.png",
+        "status": "prototype_in_game",
+        "verification": "Decoded 8 frames, loop 0, anchor y84, binary alpha. Chromium observed all 8 frame indices in game."
+      },
+      {
+        "id": "kaito_up_walk",
+        "direction": "up",
+        "motion": "walk",
+        "gif": "assets/characters/animations/kaito_up_walk.gif",
+        "atlas": "assets/characters/animations/kaito_up_walk.png",
+        "status": "prototype_in_game",
+        "verification": "Decoded 8 frames, loop 0, anchor y84, binary alpha. Chromium observed all 8 frame indices in game."
+      }
+    ],
     "sprite": "assets/characters/sprites/kaito_walk.webp",
     "animationNeeds": {
       "idle": true,

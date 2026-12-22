@@ -1905,8 +1905,7 @@ class BattleSystem {
             key = 'bg_biodome';
         }
 
-        // ?v=2: 旧キャッシュ画像対策（onerror の .webp→.png 置換でも ?v=2 は引き継がれる）
-        return `assets/battle/${key}.webp?v=2`;
+        return `assets/battle/scenes/${key}.webp`;
     }
 
     setBattleBackground() {
@@ -1922,16 +1921,14 @@ class BattleSystem {
         }
 
         bgImage.style.display = 'block';
-        delete bgImage.dataset.fallbackTried;
+        const scene = this.getBattleBackground(area, mapId);
+        const original = scene.replace('/scenes/', '/');
+        const fallbacks = [original + '?v=2', original.replace('.webp', '.png?v=2')];
         bgImage.onerror = function() {
-            if (!this.dataset.fallbackTried && this.src.includes('.webp')) {
-                this.dataset.fallbackTried = '1';
-                this.src = this.src.replace('.webp', '.png');
-                return;
-            }
-            this.style.display = 'none';
+            if (fallbacks.length) this.src = fallbacks.shift();
+            else this.style.display = 'none';
         };
-        bgImage.src = this.getBattleBackground(area, mapId);
+        bgImage.src = scene;
     }
 
     // ★マルチ敵: enemy-stage に 1-3体のスロット（影＋スプライト＋複数時はミニ名/HP）を描画。
@@ -1988,9 +1985,8 @@ class BattleSystem {
             // 複数体時のみ各敵のミニ名ラベル（識別＝どの敵を狙うか把握用）。★HPバーは出さない(簡単になりすぎ防止)。
             if (multi) {
                 const plate = document.createElement('div');
-                plate.style.cssText = 'position:absolute;left:50%;bottom:0;transform:translateX(-50%);z-index:3;display:flex;flex-direction:column;align-items:center;pointer-events:none;';
+                plate.className = 'enemy-plate';
                 const label = document.createElement('div');
-                label.style.cssText = 'font-size:10px;color:#d8f4ff;max-width:78px;text-align:center;line-height:1.1;text-shadow:0 1px 2px #000;';
                 label.textContent = enemy.name;
                 plate.appendChild(label);
                 slot.appendChild(plate);

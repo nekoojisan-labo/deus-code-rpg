@@ -2741,7 +2741,7 @@ window.MAP_OBJECTS = {
    {
     "kind": "street_lamp",
     "x": 444,
-    "y": 208,
+    "y": 194,
     "w": 28,
     "h": 84,
     "footprint": {
@@ -2764,7 +2764,7 @@ window.MAP_OBJECTS = {
    {
     "kind": "street_lamp",
     "x": 585,
-    "y": 232,
+    "y": 194,
     "w": 28,
     "h": 84,
     "footprint": {
@@ -2850,6 +2850,7 @@ window.MAP_OBJECTS = {
      "w": 76,
      "h": 14
     },
+    "closed": true,
     "note": "2026-11-13 中央下の階段は閉鎖（行き止まりの目印）"
    },
    {
@@ -2862,6 +2863,7 @@ window.MAP_OBJECTS = {
      "w": 44,
      "h": 14
     },
+    "closed": true,
     "note": "2026-11-13 左の路地の奥は閉鎖（行き止まりの目印）"
    },
    {
@@ -2874,6 +2876,7 @@ window.MAP_OBJECTS = {
      "w": 44,
      "h": 14
     },
+    "closed": true,
     "note": "2026-11-13 右の大通りの北端は閉鎖（行き止まりの目印）"
    },
    {
@@ -2886,6 +2889,7 @@ window.MAP_OBJECTS = {
      "w": 60,
      "h": 14
     },
+    "closed": true,
     "note": "2026-11-13 右の大通りの南端は閉鎖（行き止まりの目印）"
    }
   ]
